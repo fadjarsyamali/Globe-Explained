@@ -41,7 +41,7 @@ async function renderItem(page, item) {
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
     const p = path.join(dir, d.name);
-    return d.isDirectory() ? walk(p) : d.name.endsWith('.png') && !d.name.startsWith('_') ? [p] : [];
+    return d.isDirectory() ? (d.name.startsWith('_') ? [] : walk(p)) : d.name.endsWith('.png') && !d.name.startsWith('_') ? [p] : [];
   });
 }
 
@@ -76,7 +76,10 @@ ${Object.entries(groups).map(([g, fs_]) => `<h2>${esc(g)}</h2><div class="grid">
 (async () => {
   const args = process.argv.slice(2);
   if (args.includes('--list')) { console.log(Object.keys(templates).join('\n')); return; }
-  const jobFiles = args.length ? args : fs.readdirSync(path.join(ROOT, 'jobs')).filter((f) => f.endsWith('.json')).map((f) => path.join('jobs', f));
+  const quiet = args.includes('--quiet');
+  const noOverview = args.includes('--no-overview');
+  const files = args.filter((a) => !a.startsWith('--'));
+  const jobFiles = files.length ? files : fs.readdirSync(path.join(ROOT, 'jobs')).filter((f) => f.endsWith('.json')).map((f) => path.join('jobs', f));
   fs.mkdirSync(BUILD, { recursive: true });
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
@@ -87,10 +90,10 @@ ${Object.entries(groups).map(([g, fs_]) => `<h2>${esc(g)}</h2><div class="grid">
     for (const item of job.items) {
       const r = await renderItem(page, item);
       n++;
-      console.log(`✓ ${path.relative(ROOT, r.out)}  ${r.w}×${r.h}${r.transparent ? '  (transparent)' : ''}`);
+      if (!quiet) console.log(`✓ ${path.relative(ROOT, r.out)}  ${r.w}×${r.h}${r.transparent ? '  (transparent)' : ''}`);
     }
   }
-  await overview(page);
-  console.log(`\n${n} graphics rendered. Overview: out/_overview.png`);
+  if (!noOverview) await overview(page);
+  console.log(`\n${n} graphics rendered.${noOverview ? '' : ' Overview: out/_overview.png'}`);
   await browser.close();
 })().catch((e) => { console.error(e.message); process.exit(1); });

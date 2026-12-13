@@ -419,4 +419,34 @@ ${p.source ? `<div class="mono" style="font-size:26px;color:var(--smoke);margin-
 ${verifyStamp(p.verify)}`,
 });
 
+// ---------- used by the automatic video editor (make_episode.py) ----------
+
+// Plain branded background (behind transparent cards when there's no B-roll).
+templates.bg = (p) => ({
+  w: p.w || 1920, h: p.h || 1080, css: '',
+  html: `<div class="abs grid-bg" style="inset:0;background-color:#0A0A0A"></div>
+<div class="abs" style="inset:0;background:radial-gradient(ellipse at ${p.glow || '30% 40%'},rgba(225,6,0,.22),transparent 60%)"></div>
+<div class="abs" style="inset:0;background:radial-gradient(ellipse at 80% 90%,rgba(0,212,255,.06),transparent 50%)"></div>`,
+});
+
+// Kinetic text: the sentence being narrated, big, on brand. props: {text, kicker}
+templates.kinetic = (p) => ({
+  w: 1920, h: 1080, css: '',
+  html: `<div class="abs grid-bg vignette" style="inset:0;background-color:#0A0A0A"></div>
+<div class="abs" style="inset:0;background:radial-gradient(ellipse at ${p.glow || '25% 45%'},rgba(225,6,0,.20),transparent 60%)"></div>
+<div class="abs" style="left:150px;top:110px;display:flex;align-items:center;gap:22px">${mark(70)}<span class="mono" style="font-size:28px;color:var(--smoke);letter-spacing:.14em">${esc((p.kicker || '').toUpperCase())}</span></div>
+<div class="abs top" data-fit style="left:150px;width:1560px;top:230px;height:640px;display:flex;align-items:center;font:800 92px/1.16 Inter"><div>${rich(p.text || '')}</div></div>
+<div class="abs" style="left:150px;bottom:150px;width:120px;height:10px;background:var(--red)"></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:14px;background:var(--red)"></div>`,
+});
+
+// Vertical branded background for Shorts.
+templates['shorts-bg'] = () => ({
+  w: 1080, h: 1920, css: '',
+  html: `<div class="abs grid-bg" style="inset:0;background-color:#0A0A0A"></div>
+<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(225,6,0,.28),transparent 60%)"></div>
+<div class="abs" style="left:0;right:0;top:160px;height:16px;background:var(--red)"></div>
+<div class="abs" style="left:70px;top:220px;display:flex;align-items:center;gap:20px">${mark(110)}<span class="anton" style="font-size:60px">RED TICKER</span></div>`,
+});
+
 module.exports = templates;

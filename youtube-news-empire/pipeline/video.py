@@ -1,0 +1,275 @@
+"""Plan shots from the narration timings, render helper PNGs, and assemble the MP4 with ffmpeg."""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GRAPHICS = ROOT / "graphics"
+FPS = 30
+# Templates that render with a transparent background (they need something underneath).
+TRANSPARENT = {"card", "data-card", "lower-third", "source-tag", "text-pop", "ticker-crawl",
+               "headline-card", "quote-card", "shorts-caption", "shorts-safezone"}
+GLOWS = ["25% 45%", "70% 35%", "40% 70%", "80% 60%", "55% 30%"]
+ACCENT = re.compile(r"\b(zero|never|legal|illegal|billions?|millions?|percent|untaxed|taxed|free|first rung|bottom rung|"
+                    r"AI|gone|nobody|everyone|exposed|replaced|thirteen|seventy-eight|three hundred)\b", re.I)
+
+
+def ffmpeg_exe():
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        exe = shutil.which("ffmpeg")
+        if not exe:
+            raise SystemExit("ffmpeg not found. Run: pip install -r requirements.txt")
+        return exe
+
+
+def accent(text, limit=2):
+    n = 0
+
+    def sub(m):
+        nonlocal n
+        n += 1
+        return f"*{m.group(0)}*" if n <= limit else m.group(0)
+    return ACCENT.sub(sub, text)
+
+
+class Shot:
+    def __init__(self, start, end, bg, overlays=None):
+        self.start, self.end, self.bg, self.overlays = start, end, bg, overlays or []
+
+    @property
+    def dur(self):
+        return self.end - self.start
+
+
+class Assets:
+    """Collects helper graphics (kinetic text, captions, backgrounds), renders them in one batch."""
+
+    def __init__(self, slug):
+        self.slug, self.items, self.seen = slug, [], set()
+
+    def _add(self, template, props, prefix):
+        h = hashlib.sha1(json.dumps([template, props], sort_keys=True).encode()).hexdigest()[:12]
+        rel = f"_auto/{self.slug}/{prefix}_{h}.png"
+        if rel not in self.seen:
+            self.seen.add(rel)
+            self.items.append({"template": template, "out": rel, "props": props})
+        return GRAPHICS / "out" / rel
+
+    def kinetic(self, text, kicker, glow):
+        return self._add("kinetic", {"text": accent(text), "kicker": kicker, "glow": glow}, "k")
+
+    def textpop(self, text):
+        t = text.upper()
+        if len(t) > 18:  # long pops become a stacked list instead of one tiny line
+            t = re.sub(r"\s*[·|•]\s*", "\n", t)
+        return self._add("text-pop", {"text": accent(t, 1), "size": 140}, "pop")
+
+    def bg(self, glow):
+        return self._add("bg", {"glow": glow}, "bg")
+
+    def shorts_bg(self):
+        return self._add("shorts-bg", {}, "sbg")
+
+    def caption(self, words):
+        return self._add("shorts-caption", {"lines": [accent(words.upper(), 1)]}, "cap")
+
+    def render(self, log=print):
+        todo = [i for i in self.items if not (GRAPHICS / "out" / i["out"]).exists()]
+        if not todo:
+            return
+        job = GRAPHICS / ".build" / f"auto_{self.slug}.json"
+        job.parent.mkdir(parents=True, exist_ok=True)
+        job.write_text(json.dumps({"items": todo}), encoding="utf-8")
+        log(f"  rendering {len(todo)} helper graphics…")
+        node = shutil.which("node") or "node"
+        subprocess.run([node, "render.js", str(job), "--no-overview", "--quiet"], cwd=GRAPHICS, check=True)
+
+
+# ------------------------------------------------------------------ planning
+
+def job_templates(job_file):
+    """Map rendered file name -> template name, plus whether any card still needs VERIFY."""
+    if not job_file.exists():
+        return {}, False
+    j = json.loads(job_file.read_text(encoding="utf-8"))
+    m = {Path(i["out"]).name: i["template"] for i in j["items"]}
+    verify = any(i.get("props", {}).get("verify") for i in j["items"])
+    return m, verify
+
+
+def plan_long(man, gdir, tmap, assets, broll, kicker, end_screen):
+    shots, paras, sents, total = [], man["paragraphs"], man["sentences"], man["duration"]
+    state = {"b": 0, "g": 0, "toggle": False}
+
+    def background():
+        if broll:
+            v = broll[state["b"] % len(broll)]; state["b"] += 1
+            return ("video", v)
+        state["g"] += 1
+        return ("image", assets.bg(GLOWS[state["g"] % len(GLOWS)]))
+
+    for i, p in enumerate(paras):
+        a = 0.0 if i == 0 else p["start"]
+        b = paras[i + 1]["start"] if i + 1 < len(paras) else total
+        t = a
+        for g in [g for g in p["cues"]["g"] if (gdir / g).exists()]:
+            rem = b - t
+            if rem < 1.0:
+                break
+            full = tmap.get(g) not in TRANSPARENT
+            d = min(rem, 4.5 if full else 6.0)
+            if rem - d < 1.5:
+                d = rem
+            shots.append(Shot(t, t + d, ("image", gdir / g)) if full
+                         else Shot(t, t + d, background(), [(gdir / g, 0.0, d)]))
+            t += d
+        pops = list(p["cues"]["t"])
+        while b - t > 0.05:
+            if pops and b - t >= 3.0:
+                d = 2.6
+                shots.append(Shot(t, t + d, background(), [(assets.textpop(pops.pop(0)), 0.0, d)]))
+                t += d
+                continue
+            sid = next((k for k in p["sentences"] if sents[k]["end"] > t + 0.2), None)
+            end = sents[sid]["end"] if sid is not None else b
+            if sid == p["sentences"][-1] or b - end < 1.0:
+                end = b
+            d = end - t
+            if d < 0.6 and shots:
+                shots[-1].end = b
+                break
+            text = sents[sid]["display"] if sid is not None else None
+            state["toggle"] = not state["toggle"]
+            if text and not (broll and state["toggle"]):
+                if broll and d > 7:  # long sentence: text first, then B-roll
+                    shots.append(Shot(t, t + 4.0, ("image", assets.kinetic(text, kicker, GLOWS[i % len(GLOWS)]))))
+                    shots.append(Shot(t + 4.0, end, background()))
+                else:
+                    shots.append(Shot(t, end, ("image", assets.kinetic(text, kicker, GLOWS[i % len(GLOWS)]))))
+            else:
+                shots.append(Shot(t, end, background()))
+            t = end
+    if end_screen.exists():
+        shots.append(Shot(total, total + 15.0, ("image", end_screen)))
+    return shots
+
+
+def is_debate(text):
+    return bool(re.search(r"\b(Comment (eigh|A)|eigh or B|A or B|Yes or no|or B\b)", text))
+
+
+def plan_short(sm, sid, gdir, assets, broll):
+    shots, lines, total = [], sm["lines"], sm["duration"]
+    hook, ab = gdir / f"{sid}-hook.png", gdir / f"{sid}-ab.png"
+    k = 0
+    for i, ln in enumerate(lines):
+        a = 0.0 if i == 0 else ln["start"]
+        b = lines[i + 1]["start"] if i + 1 < len(lines) else total
+        if (i == 0 or i == len(lines) - 1) and hook.exists():
+            shots.append(Shot(a, b, ("image", hook))); continue
+        if is_debate(ln["text"]) and ab.exists():
+            shots.append(Shot(a, b, ("image", ab))); continue
+        if broll:
+            bg = ("video", broll[k % len(broll)]); k += 1
+        else:
+            bg = ("image", assets.shorts_bg())
+        words = ln["display"].split()
+        chunks, n = [], 3 if len(words) > 5 else 2
+        for j in range(0, len(words), n):
+            chunks.append(" ".join(words[j:j + n]))
+        total_chars = sum(len(c) for c in chunks) or 1
+        speech = ln["end"] - ln["start"]
+        overlays, cum = [], 0
+        for c in chunks:
+            s0 = (ln["start"] - a) + speech * cum / total_chars
+            cum += len(c)
+            s1 = (ln["start"] - a) + speech * cum / total_chars
+            overlays.append((assets.caption(c), s0, s1 if c != chunks[-1] else b - a))
+        shots.append(Shot(a, b, bg, overlays))
+    return shots
+
+
+# ------------------------------------------------------------------ rendering
+
+def _encode(ff, shot, W, H, out, idx):
+    d = max(shot.dur, 1.0 / FPS)
+    frames = max(1, round(shot.end * FPS) - round(shot.start * FPS))
+    args = [ff, "-y", "-loglevel", "error"]
+    kind, src = shot.bg
+    if kind == "video":
+        args += ["-ss", "1", "-stream_loop", "-1", "-t", f"{d + 1:.3f}", "-i", str(src)]
+        chain = f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v0]"
+    else:
+        args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(src)]
+        dx = f"(t/{d:.3f})" if idx % 2 else f"(1-t/{d:.3f})"
+        chain = (f"[0:v]scale={int(W * 1.06) // 2 * 2}:{int(H * 1.06) // 2 * 2},"
+                 f"crop={W}:{H}:x='(iw-ow)*{dx}':y='(ih-oh)/2',setsar=1[v0]")
+    cur = "v0"
+    for k, (png, a, b) in enumerate(shot.overlays, 1):
+        args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(png)]
+        if b - a < 1.5:  # short caption chunk: hard cut, fully opaque (Shorts style)
+            fx = "format=rgba"
+        else:
+            fo = max(a, b - 0.18)
+            fx = f"format=rgba,fade=in:st={a:.3f}:d=0.2:alpha=1,fade=out:st={fo:.3f}:d=0.18:alpha=1"
+        chain += (f";[{k}:v]{fx}[o{k}]"
+                  f";[{cur}][o{k}]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{k}]")
+        cur = f"v{k}"
+    chain += f";[{cur}]format=yuv420p[out]"
+    args += ["-filter_complex", chain, "-map", "[out]", "-frames:v", str(frames), "-r", str(FPS),
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", str(out)]
+    subprocess.run(args, check=True)
+
+
+def assemble(shots, W, H, narration, out_mp4, work, music=None, log=print, tail_pad=0.0):
+    ff = ffmpeg_exe()
+    work.mkdir(parents=True, exist_ok=True)
+    for f in work.glob("shot_*.mp4"):
+        f.unlink()
+    paths = [work / f"shot_{i:04d}.mp4" for i in range(len(shots))]
+    done = [0]
+
+    def job(i):
+        _encode(ff, shots[i], W, H, paths[i], i)
+        done[0] += 1
+        print(f"\r  video {done[0]}/{len(shots)} shots", end="", flush=True)
+    with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
+        list(ex.map(job, range(len(shots))))
+    print()
+    lst = work / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve().as_posix()}'\n" for p in paths), encoding="utf-8")
+    args = [ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(narration)]
+    if music:
+        args += ["-stream_loop", "-1", "-i", str(music)]
+        af = (f"[1:a]apad=pad_dur={tail_pad + 1:.1f}[n];[2:a]volume=0.10[m];"
+              f"[n][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,apad[a]")
+    else:
+        af = "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,apad[a]"
+    args += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+             "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out_mp4)]
+    subprocess.run(args, check=True)
+    log(f"  ✓ {out_mp4.name}")
+
+
+def srt(man, path):
+    def ts(x):
+        ms = int(round(x * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s, ms = divmod(ms, 1000)
+        return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+    cues = []
+    for s in man["sentences"]:
+        text = s["display"]
+        words = text.split()
+        parts = [text] if len(text) <= 84 else [" ".join(words[:len(words) // 2]), " ".join(words[len(words) // 2:])]
+        dur, t0, tot = s["end"] - s["start"], s["start"], sum(len(p) for p in parts)
+        for p in parts:
+            t1 = t0 + dur * len(p) / tot
+            cues.append((t0, t1, p)); t0 = t1
+    path.write_text("".join(f"{i}\n{ts(a)} --> {ts(b)}\n{t}\n\n" for i, (a, b, t) in enumerate(cues, 1)), encoding="utf-8")

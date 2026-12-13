@@ -1,0 +1,10 @@
+{
+  "landscape": [
+    "robot arm factory", "people typing office", "customer service headset", "data entry typing",
+    "supermarket checkout", "server room", "graduation caps thrown", "young office workers laptops",
+    "empty office night", "job interview waiting room", "ladder climbing", "person learning laptop"
+  ],
+  "portrait": [
+    "robot arm", "office typing", "customer service headset", "graduation", "empty office night", "coding laptop"
+  ]
+}
