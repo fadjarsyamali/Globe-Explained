@@ -202,7 +202,7 @@ Facts can change. Check the sources, then tell me what you think.
 | **Research / notes** | Notion Free, Google Docs, Obsidian | Notion Plus | Keep a fact-sheet database by pillar |
 | **AI assistant** (drafts, summaries, outlines) | Claude / ChatGPT / Gemini free tiers | Claude Pro / ChatGPT Plus | Verify every fact against the source |
 | **YouTube SEO / analytics** | YouTube Studio, vidIQ Free, TubeBuddy Free | vidIQ Boost, TubeBuddy Legend, 1of10 (outlier research) | Use them for keyword and outlier research, not as a replacement for judgement |
-| **Voiceover** | Audacity, Descript Free | ElevenLabs Creator/Pro, Descript Creator, Adobe Podcast Enhance | ElevenLabs (your own cloned voice) gives the best speed-to-quality ratio |
+| **Voiceover** | **Kokoro TTS via `voice/make_voice.py` (free, commercial use OK)**, Audacity, Descript Free | ElevenLabs Creator/Pro, Descript Creator, Adobe Podcast Enhance | ElevenLabs (your own cloned voice) gives the best speed-to-quality ratio |
 | **Editing (long-form)** | DaVinci Resolve (free), CapCut desktop | Premiere Pro, Final Cut Pro, DaVinci Studio | Resolve Free is fully professional |
 | **Editing (Shorts)** | CapCut (auto-captions), YouTube Create | CapCut Pro, Submagic, Opus Clip (auto-clip from long-form) | Opus Clip finds Short-worthy moments in long-form, then you tidy them up |
 | **Auto-cuts / silence removal** | Descript Free (limited), Auto-Editor (open source) | AutoCut (Premiere plugin), Descript | Saves 30–60 min per video |

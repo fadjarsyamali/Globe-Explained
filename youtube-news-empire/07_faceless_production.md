@@ -27,7 +27,8 @@ On a faceless channel, **the voice is the face**. Pick one option and keep it fo
 
 | Option | Quality | Cost | Notes |
 |--------|---------|------|-------|
-| **A. Your own voice** (recommended) | ⭐⭐⭐⭐⭐ for trust | Mic ~$50–$100 | Strongest originality signal for YPP review. A non-native accent is fine if you speak **clearly, confidently and at an even pace**; that matters more to Tier-1 viewers than accent. Record in a wardrobe or under a blanket to kill echo |
+| **★ FREE: Kokoro AI voice** (chosen for Red Ticker) | ⭐⭐⭐⭐ | **$0** | Open-source, Apache-2.0 (commercial use allowed), runs offline on your laptop. One command turns a script into WAV files: see `voice/README.md`. Default voice `am_michael` |
+| **A. Your own voice** | ⭐⭐⭐⭐⭐ for trust | Mic ~$50–$100 | Strongest originality signal for YPP review. A non-native accent is fine if you speak **clearly, confidently and at an even pace**; that matters more to Tier-1 viewers than accent. Record in a wardrobe or under a blanket to kill echo |
 | **B. Professional AI voice** (ElevenLabs, licensed stock voice) | ⭐⭐⭐⭐ | ~$5–$22/mo | Fastest. Choose a voice in the *Voice Library* with commercial rights. Lock that one voice: switching voices kills brand recognition |
 | **C. Your own voice, cloned** (ElevenLabs Professional Voice Clone) | ⭐⭐⭐⭐½ | ~$22/mo | Record ~30 min of your voice once, then generate every script. Your voice, no daily recording |
 | **D. Hired voice actor** | ⭐⭐⭐⭐⭐ | ~$20–$80 per script | Fiverr/Voices.com. Get a contract with full commercial rights; use the same actor every time |
@@ -38,7 +39,11 @@ On a faceless channel, **the voice is the face**. Pick one option and keep it fo
 - Pace: 155–165 wpm long-form, 170–180 wpm Shorts. ElevenLabs settings that work for news: Stability ~45%, Similarity ~80%, Style ~15%.
 - Loudness: normalise the final mix to **-14 LUFS**.
 
-**ElevenLabs workflow (Option B/C):**
+**Free workflow (Kokoro):** `python voice/make_voice.py scripts/<episode>.md --voice am_michael` → `voice/out/<episode>/`. Details in `voice/README.md`.
+
+> ⚠️ **Not free for monetized channels:** ElevenLabs' free plan (requires attribution, no commercial licence) and many free TTS websites. Check a tool's licence for *commercial use* before using it.
+
+**ElevenLabs workflow (Option B/C, paid):**
 1. Paste one script segment at a time (hook, context, etc.), not the whole script. Each segment is easier to regenerate.
 2. Put a short pause before big reveals with an ellipsis or a line break.
 3. Write numbers as words ("thirteen point six billion"). The scripts already do this.
