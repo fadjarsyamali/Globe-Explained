@@ -71,3 +71,40 @@ def fetch(queries, orientation="landscape", per_query=2, log=print):
             got.append(dest)
         paths += got[:per_query]
     return paths
+
+
+def fetch_photos(queries, orientation="landscape", per_query=4, log=print):
+    """Stock photos from Pexels, in script order (round-robin over the queries). Cached."""
+    key = api_key()
+    if not key or not queries:
+        return []
+    per = []
+    for q in queries:
+        folder = CACHE / "photos" / orientation / re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")
+        have = sorted(folder.glob("*.jpg"))
+        if len(have) < per_query:
+            try:
+                data = _get("https://api.pexels.com/v1/search?" + urllib.parse.urlencode(
+                    {"query": q, "orientation": orientation, "per_page": per_query + 4, "size": "large"}), key)
+            except Exception as e:
+                log(f"  ! photo search failed for '{q}': {e}")
+                data = {}
+            folder.mkdir(parents=True, exist_ok=True)
+            for ph in data.get("photos", []):
+                if len(have) >= per_query:
+                    break
+                dest = folder / f"{ph['id']}.jpg"
+                if not dest.exists():
+                    size = "w=2560" if orientation == "landscape" else "h=2560"
+                    try:
+                        log(f"  ↓ photo: {q} ({ph['id']})")
+                        urllib.request.urlretrieve(ph["src"]["original"] + f"?auto=compress&cs=tinysrgb&{size}", dest)
+                    except Exception as e:
+                        log(f"  ! download failed: {e}")
+                        continue
+                have.append(dest)
+        per.append(have[:per_query])
+    out = []  # round-robin keeps photos roughly in script order without repeating a query back to back
+    for i in range(per_query):
+        out += [lst[i] for lst in per if i < len(lst)]
+    return out

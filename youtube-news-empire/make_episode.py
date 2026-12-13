@@ -72,6 +72,8 @@ def main():
     ap.add_argument("--speed", type=float, default=1.05)
     ap.add_argument("--shorts-speed", type=float, default=1.12)
     ap.add_argument("--only", choices=["long", "shorts"], help="build only the long-form video or only the Shorts")
+    ap.add_argument("--final", action="store_true",
+                    help="publish version: hide VERIFY stamps, drop _DRAFT, strip [URL] placeholders (you skip fact-checking)")
     ap.add_argument("--no-broll", action="store_true", help="don't use Pexels B-roll even if a key is set")
     a = ap.parse_args()
     t0 = time.time()
@@ -86,6 +88,19 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     gdir = ROOT / "graphics" / "out" / slug
     job = ROOT / "graphics" / "jobs" / f"{slug}.json"
+    if a.final:  # render from a copy of the job with every verify flag removed
+        data = json.loads(job.read_text(encoding="utf-8"))
+        def unverify(o):
+            if isinstance(o, dict):
+                o.pop("verify", None); [unverify(v) for v in o.values()]
+            elif isinstance(o, list):
+                [unverify(v) for v in o]
+        unverify(data)
+        (ROOT / "graphics" / ".build").mkdir(parents=True, exist_ok=True)
+        job = ROOT / "graphics" / ".build" / f"final_{slug}.json"
+        job.write_text(json.dumps(data, indent=1), encoding="utf-8")
+        for f in out.glob("*_DRAFT.mp4"):
+            f.unlink()
     tmap, needs_verify = video.job_templates(job)
     tag = "_DRAFT" if needs_verify else ""
     print(f"▶ {ep_id}: {ep['title']}\n  script: {script.name} · {len(ep['segments'])} segments · {len(ep['shorts'])} Shorts")
@@ -101,9 +116,9 @@ def main():
     q_file = ROOT / "broll" / f"{ep_id}.json"
     queries = json.loads(q_file.read_text(encoding="utf-8")) if q_file.exists() else {}
     use_broll = not a.no_broll and broll.api_key()
-    print("3/6 B-roll " + ("(Pexels)" if use_broll else "(no Pexels key: using branded motion graphics)"))
-    clips_h = broll.fetch(queries.get("landscape", []), "landscape") if use_broll else []
-    clips_v = broll.fetch(queries.get("portrait", []), "portrait") if use_broll else []
+    print("3/6 Stock photos " + ("(Pexels)" if use_broll else "(no Pexels key: using branded backgrounds)"))
+    clips_h = broll.fetch_photos(queries.get("landscape", []), "landscape", 4) if use_broll else []
+    clips_v = broll.fetch_photos(queries.get("portrait", []), "portrait", 3) if use_broll else []
 
     assets = video.Assets(slug)
     results = []
@@ -119,6 +134,11 @@ def main():
         video.srt(man, out / f"{ep_id}.srt")
         results.append((mp4, man["duration"] + 15.0))
         desc = description(ep, man)
+        if clips_h:
+            desc += "\n\n📷 Stock photos: Pexels (pexels.com)"
+        if a.final:
+            desc = "\n".join(re.sub(r":\s*\[URL\]\s*$", "", ln) for ln in desc.splitlines()
+                             if not re.match(r"^- \[[^\]]*\]", ln) and "[playlist]" not in ln)
         (out / "description.txt").write_text(desc, encoding="utf-8")
         midrolls = ", ".join(mmss(m) for m in man["midrolls"]) or "—"
     else:

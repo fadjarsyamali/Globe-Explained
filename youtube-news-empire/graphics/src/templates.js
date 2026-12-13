@@ -449,4 +449,21 @@ templates['shorts-bg'] = () => ({
 <div class="abs" style="left:70px;top:220px;display:flex;align-items:center;gap:20px">${mark(110)}<span class="anton" style="font-size:60px">RED TICKER</span></div>`,
 });
 
+// Static frame laid over moving stock photos: dims the photo, fixed series tag, bottom bar.
+// It never moves, so the series tag stays still while the photo zooms underneath. props: {kicker}
+templates['photo-frame'] = (p) => ({
+  w: 1920, h: 1080, transparent: true, css: '',
+  html: `<div class="abs" style="inset:0;background:rgba(0,0,0,.28)"></div>
+<div class="abs" style="left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)"></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,rgba(0,0,0,.70),transparent)"></div>
+<div class="abs" style="left:70px;top:56px;display:flex;align-items:center;gap:18px">${mark(56)}<span class="mono" style="font-size:24px;color:#e8eaed;letter-spacing:.14em;text-shadow:0 2px 8px #000">${esc((p.kicker || '').toUpperCase())}</span></div>
+<div class="abs" style="left:0;right:0;bottom:0;height:10px;background:var(--red)"></div>`,
+});
+
+// Small subtitle, bottom centre. props: {text}
+templates.subtitle = (p) => ({
+  w: 1920, h: 1080, transparent: true, css: '',
+  html: `<div class="abs" style="left:260px;right:260px;bottom:64px;text-align:center"><span style="font:600 40px/1.45 Inter;color:#fff;background:rgba(10,10,10,.72);padding:4px 16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px">${esc(p.text || '')}</span></div>`,
+});
+
 module.exports = templates;

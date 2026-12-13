@@ -72,6 +72,12 @@ class Assets:
             t = re.sub(r"\s*[·|•]\s*", "\n", t)
         return self._add("text-pop", {"text": accent(t, 1), "size": 140}, "pop")
 
+    def photo_frame(self, kicker):
+        return self._add("photo-frame", {"kicker": kicker}, "frame")
+
+    def subtitle(self, text):
+        return self._add("subtitle", {"text": text}, "sub")
+
     def bg(self, glow):
         return self._add("bg", {"glow": glow}, "bg")
 
@@ -105,16 +111,44 @@ def job_templates(job_file):
     return m, verify
 
 
-def plan_long(man, gdir, tmap, assets, broll, kicker, end_screen):
-    shots, paras, sents, total = [], man["paragraphs"], man["sentences"], man["duration"]
-    state = {"b": 0, "g": 0, "toggle": False}
+def subtitle_chunks(sents, max_chars=84):
+    """Sentence timings -> short subtitle events (max two lines), timed by character share."""
+    ev = []
+    for se in sents:
+        words, chunks, cur = se["display"].split(), [], ""
+        for w in words:
+            if cur and len(cur) + 1 + len(w) > max_chars:
+                chunks.append(cur); cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        if cur:
+            chunks.append(cur)
+        if len(chunks) > 1 and len(chunks[-1]) < 18:  # no orphan words on their own
+            last = chunks.pop()
+            chunks[-1] += " " + last
+        total, cum, dur = sum(len(c) for c in chunks) or 1, 0, se["end"] - se["start"]
+        for c in chunks:
+            a = se["start"] + dur * cum / total
+            cum += len(c)
+            ev.append([c, a, se["start"] + dur * cum / total])
+    for i in range(len(ev) - 1):  # hold each subtitle until the next one (no flicker in short pauses)
+        if ev[i + 1][1] - ev[i][2] < 0.6:
+            ev[i][2] = ev[i + 1][1]
+    return ev
 
-    def background():
-        if broll:
-            v = broll[state["b"] % len(broll)]; state["b"] += 1
-            return ("video", v)
+
+def plan_long(man, gdir, tmap, assets, photos, kicker, end_screen):
+    """Full-screen stock photos with a slow zoom, cards on top, small subtitles at the bottom."""
+    shots, paras, sents, total = [], man["paragraphs"], man["sentences"], man["duration"]
+    frame = assets.photo_frame(kicker)
+    state = {"p": 0, "g": 0}
+
+    def photo():
+        if photos:
+            v = photos[state["p"] % len(photos)]; state["p"] += 1
+            return ("photo", v)
         state["g"] += 1
-        return ("image", assets.bg(GLOWS[state["g"] % len(GLOWS)]))
+        return ("photo", assets.bg(GLOWS[state["g"] % len(GLOWS)]))
 
     for i, p in enumerate(paras):
         a = 0.0 if i == 0 else p["start"]
@@ -129,34 +163,33 @@ def plan_long(man, gdir, tmap, assets, broll, kicker, end_screen):
             if rem - d < 1.5:
                 d = rem
             shots.append(Shot(t, t + d, ("image", gdir / g)) if full
-                         else Shot(t, t + d, background(), [(gdir / g, 0.0, d)]))
+                         else Shot(t, t + d, photo(), [(frame, 0.0, d), (gdir / g, 0.0, d)]))
             t += d
-        pops = list(p["cues"]["t"])
-        while b - t > 0.05:
-            if pops and b - t >= 3.0:
-                d = 2.6
-                shots.append(Shot(t, t + d, background(), [(assets.textpop(pops.pop(0)), 0.0, d)]))
-                t += d
-                continue
-            sid = next((k for k in p["sentences"] if sents[k]["end"] > t + 0.2), None)
-            end = sents[sid]["end"] if sid is not None else b
-            if sid == p["sentences"][-1] or b - end < 1.0:
-                end = b
-            d = end - t
-            if d < 0.6 and shots:
+        for pop in p["cues"]["t"]:
+            if b - t >= 3.5:
+                shots.append(Shot(t, t + 2.8, photo(), [(frame, 0.0, 2.8), (assets.textpop(pop), 0.0, 2.8)]))
+                t += 2.8
+        # the rest of the paragraph: one photo per 5-9 s, cut on sentence ends
+        ends = [sents[k]["end"] for k in p["sentences"]]
+        cur = t
+        for e in ends:
+            if e - cur >= 5.0 and b - e >= 3.0:
+                shots.append(Shot(cur, e, photo(), [(frame, 0.0, e - cur)])); cur = e
+        while b - cur > 10.0:
+            shots.append(Shot(cur, cur + 7.0, photo(), [(frame, 0.0, 7.0)])); cur += 7.0
+        if b - cur > 0.05:
+            if b - cur < 2.0 and shots and shots[-1].end == cur and shots[-1].bg[0] == "photo":
                 shots[-1].end = b
-                break
-            text = sents[sid]["display"] if sid is not None else None
-            state["toggle"] = not state["toggle"]
-            if text and not (broll and state["toggle"]):
-                if broll and d > 7:  # long sentence: text first, then B-roll
-                    shots.append(Shot(t, t + 4.0, ("image", assets.kinetic(text, kicker, GLOWS[i % len(GLOWS)]))))
-                    shots.append(Shot(t + 4.0, end, background()))
-                else:
-                    shots.append(Shot(t, end, ("image", assets.kinetic(text, kicker, GLOWS[i % len(GLOWS)]))))
+                shots[-1].overlays[0] = (frame, 0.0, shots[-1].dur)
             else:
-                shots.append(Shot(t, end, background()))
-            t = end
+                shots.append(Shot(cur, b, photo(), [(frame, 0.0, b - cur)]))
+    # subtitles: split each event across the shots it overlaps
+    for text, s0, s1 in subtitle_chunks(sents):
+        png = assets.subtitle(text)
+        for sh in shots:
+            a, b = max(s0, sh.start), min(s1, sh.end)
+            if b - a > 0.04:
+                sh.overlays.append((png, a - sh.start, b - sh.start))
     if end_screen.exists():
         shots.append(Shot(total, total + 15.0, ("image", end_screen)))
     return shots
@@ -178,7 +211,7 @@ def plan_short(sm, sid, gdir, assets, broll):
         if is_debate(ln["text"]) and ab.exists():
             shots.append(Shot(a, b, ("image", ab))); continue
         if broll:
-            bg = ("video", broll[k % len(broll)]); k += 1
+            bg = ("photo", broll[k % len(broll)]); k += 1
         else:
             bg = ("image", assets.shorts_bg())
         words = ln["display"].split()
@@ -207,6 +240,12 @@ def _encode(ff, shot, W, H, out, idx):
     if kind == "video":
         args += ["-ss", "1", "-stream_loop", "-1", "-t", f"{d + 1:.3f}", "-i", str(src)]
         chain = f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v0]"
+    elif kind == "photo":  # slow, smooth zoom: alternate in / out, computed at 2x then scaled down
+        args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(src)]
+        Z = 0.10
+        z = f"1+{Z}*on/{frames}" if idx % 2 == 0 else f"{1 + Z}-{Z}*on/{frames}"
+        chain = (f"[0:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+                 f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},setsar=1[v0]")
     else:
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(src)]
         dx = f"(t/{d:.3f})" if idx % 2 else f"(1-t/{d:.3f})"
@@ -215,7 +254,8 @@ def _encode(ff, shot, W, H, out, idx):
     cur = "v0"
     for k, (png, a, b) in enumerate(shot.overlays, 1):
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(png)]
-        if b - a < 1.5:  # short caption chunk: hard cut, fully opaque (Shorts style)
+        if b - a < 1.5 or Path(png).name.split("_")[0] in ("frame", "sub", "cap"):
+            # frame, subtitles, caption chunks: hard cut, fully opaque
             fx = "format=rgba"
         else:
             fo = max(a, b - 0.18)

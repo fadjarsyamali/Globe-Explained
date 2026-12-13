@@ -19,11 +19,11 @@ pip install -r requirements.txt
 
 `requirements.txt` installs Kokoro (the voice), soundfile, and `imageio-ffmpeg` (a bundled ffmpeg, so there's nothing else to install).
 
-### Optional: free stock B-roll (recommended)
+### Stock photos (strongly recommended)
 1. Create a free account at pexels.com and open **pexels.com/api**. Request a key (free, instant).
 2. Save the key as one line in `youtube-news-empire\pexels_key.txt`. It's git-ignored and never uploaded.
 
-Pexels footage is free for commercial use with no attribution required. Without a key, the video uses branded motion graphics in place of stock footage. That still works, but real footage looks better and helps the "original, transformative" case.
+The long-form video is built on **full-screen stock photos** that slowly zoom in and out (alternating per photo), with the series tag fixed in the corner, cards on top and small subtitles at the bottom centre. Search terms come from `broll/LF-0X.json`. Photos are downloaded once into `broll_cache/` and reused. Pexels photos are free for commercial use, and the description credits Pexels automatically. Without a key, branded dark backgrounds are used instead.
 
 ### Optional: background music
 Put one or more `.mp3`/`.wav` files in `youtube-news-empire\music\`, taken only from the **YouTube Audio Library** (Studio → Audio Library, "No attribution required" filter). The tool mixes the first file at low volume under the voice. If the folder is empty, there's no music.
@@ -40,8 +40,8 @@ python make_episode.py LF-01
 |---|---|---|
 | 1. Graphics | Renders every card in `graphics/jobs/lf-01.json` | ~1 min |
 | 2. Voice | Kokoro reads the script sentence by sentence (cached, so re-runs are instant) | ~3–5 min |
-| 3. B-roll | Downloads clips from `broll/LF-01.json` (only with a Pexels key) | ~1–2 min |
-| 4. Long-form | Cuts each card and B-roll clip to the exact moment it's spoken, with kinetic captions in between and a 15 s end screen | ~5–10 min |
+| 3. Stock photos | Downloads photos for the terms in `broll/LF-01.json` (only with a Pexels key) | ~1 min |
+| 4. Long-form | Full-screen photos with a slow zoom, each card at the exact moment it's spoken, small subtitles bottom centre, 15 s end screen | ~10–15 min |
 | 5. Shorts | 1080×1920, hook frame, word-by-word captions, A/B vote frame | ~1 min each |
 | 6. Upload kit | Description with real chapter times, `.srt`, thumbnails, `UPLOAD_NOTES.md` | instant |
 
@@ -62,6 +62,7 @@ python make_episode.py LF-01 --voice bm_george        :: different narrator
 python make_episode.py LF-01 --speed 1.0              :: slower long-form read (default 1.05)
 python make_episode.py LF-01 --only shorts            :: only the Shorts
 python make_episode.py LF-01 --no-broll               :: skip Pexels even with a key
+python make_episode.py LF-01 --final                  :: publish version: no VERIFY stamps, no _DRAFT, no [URL] placeholders
 ```
 Keep **one** voice for the whole channel (default `am_michael`), because consistency is the brand.
 
