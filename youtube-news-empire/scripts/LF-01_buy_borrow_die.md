@@ -2,7 +2,7 @@
 
 **Series:** The Billionaire Playbook · Episode 1
 **Pillar:** 1 (Billionaires & Big Tech)
-**Runtime target:** 9:00–9:30 · ~1,450 spoken words at ~160 wpm
+**Runtime target:** 9:00–9:30 · ~1,400 spoken words at ~160 wpm (≈8:45 of voice + ~15 s of visual beats)
 **Status:** Script v1, ready for fact-check. Every `[VERIFY]` tag must be checked against the source listed before recording.
 
 ---
@@ -27,7 +27,7 @@
 
 ### Mid-roll placements
 - 🟥 **~3:45**: right after "…and then the really clever part happens."
-- 🟥 **~6:05**: right after "…so who's right? Here's my take."
+- 🟥 **~5:50**: right after "…so who's right? Here's my take."
 
 ---
 
@@ -37,7 +37,7 @@ Legend: **[V: …]** = visual · **[T: …]** = on-screen text · **[S: …]** =
 
 ---
 
-### [0:00] COLD HOOK  *(~80 words)*
+### [0:00] COLD HOOK  *(~65 words)*
 
 **[V: Black screen. A single line of white text types on: "Taxable income: $0". Sound: a keyboard click, then a low hit.]**
 
@@ -53,7 +53,7 @@ That's what makes it interesting. Because there's a three-step playbook that let
 
 ---
 
-### [0:30] CONTEXT BLITZ  *(~230 words)*
+### [0:25] CONTEXT BLITZ  *(~170 words)*
 
 **[V: Logo sting, 1.5 s.]**
 
@@ -85,7 +85,7 @@ Three steps. Each one is perfectly legal on its own. Together, they're… someth
 
 ---
 
-### [2:00] ESCALATION  *(~320 words)*
+### [1:30] ESCALATION  *(~375 words)*
 
 **[V: Big number "1" slams on screen. Red.]**
 
@@ -123,6 +123,18 @@ And a loan isn't income. You have to pay it back, so the tax system doesn't trea
 
 For someone with billions in shares, banks are very happy to lend at low rates, because the collateral is enormous. And if the shares keep growing faster than the interest on the loan, borrowing is basically free money that's never taxed as income.
 
+**[V: Worked-example card, mono font, numbers type on one by one.]**
+
+Let's put made-up but realistic numbers on it. Say you own ten billion dollars of shares. You borrow one hundred million against them, which is just one percent of your shares. Say the interest rate is five percent. That's five million a year in interest.
+
+**[T: "$10B shares · borrow $100M · interest ~$5M/yr" — illustrative example]**
+
+Now say your shares grow by just seven percent that year. That's seven hundred million dollars richer, on paper, untaxed. You spent five million in interest to unlock a hundred million in cash, while your fortune grew by seven hundred million.
+
+**[V: Scale graphic: tiny "$5M interest" block next to a huge "$700M growth" block.]**
+
+And in many cases, the interest is paid with… more borrowing.
+
 **[V: Loop animation: shares grow → borrow more → shares grow → borrow more.]**
 
 You can do it again next year. And the year after.
@@ -135,7 +147,7 @@ This is where the really clever part happens.
 
 ---
 
-### [3:50] THE TWIST: STEP THREE  *(~330 words)*
+### [3:50] THE TWIST: STEP THREE  *(~305 words)*
 
 **[V: Big number "3". Slower. Low drone.]**
 
@@ -181,7 +193,7 @@ Honestly? I think it's a bit of both. Which is exactly why it's so hard to chang
 
 ---
 
-### [5:50] POLARIZING TAKE  *(~320 words)*
+### [5:45] POLARIZING TAKE  *(~370 words)*
 
 **[V: Host/avatar on camera, closer framing, slower cutting.]**
 
@@ -213,6 +225,10 @@ But here's where I land. The problem isn't that billionaires get rich from share
 
 **[T: Red text: "SPEND IT LIKE INCOME. NEVER TAXED LIKE INCOME."]**
 
+Think about what that means for everyone else. If you're a nurse or an electrician, your income is taxed before it even reaches your bank account. There's no "borrow against my future salary and never pay tax on it" option. The money you live on is taxed. The money a billionaire lives on can be borrowed. Same country, two completely different tax systems, depending on whether your wealth comes as a payslip or as shares.
+
+**[V: Split screen: payslip with "TAX DEDUCTED" stamp / share certificate with "TAX: LATER… OR NEVER".]**
+
 There have been proposals to fix this. In the US, a minimum tax on the very wealthiest households has been proposed more than once, and ideas to end or limit stepped-up basis have come up again and again. None of them have become law.
 
 **[S: e.g. the proposed "Billionaire Minimum Income Tax" in White House budgets for FY2023–FY2025] [VERIFY]**
@@ -223,7 +239,7 @@ Unpopular opinion? I don't blame the billionaires for using the rules. Their acc
 
 ---
 
-### [8:10] COMMENT-BAIT OUTRO  *(~150 words)*
+### [8:05] COMMENT-BAIT OUTRO  *(~110 words)*
 
 **[V: "YOU DECIDE" card. Big A and B.]**
 
@@ -286,11 +302,11 @@ income.
 
 ⏱ CHAPTERS
 00:00 $0 in income tax?
-00:30 The IRS files
-02:00 Step 1: Buy / Step 2: Borrow
+00:25 The IRS files
+01:30 Step 1: Buy / Step 2: Borrow
 03:50 Step 3: Die
-05:50 Our take (and the best argument against it)
-08:10 You decide
+05:45 Our take (and the best argument against it)
+08:05 You decide
 
 📚 SOURCES
 - ProPublica, "The Secret IRS Files…", 8 June 2021: [URL]
