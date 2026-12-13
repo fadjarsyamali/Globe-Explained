@@ -1,0 +1,13 @@
+{
+  "name": "red-ticker-graphics",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Red Ticker reusable graphics: thumbnails, overlays, Shorts frames and brand assets rendered from JSON job files.",
+  "scripts": {
+    "render": "node render.js",
+    "list": "node render.js --list"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

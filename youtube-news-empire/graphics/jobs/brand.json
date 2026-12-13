@@ -1,0 +1,11 @@
+{
+  "items": [
+    { "template": "avatar", "out": "brand/avatar-800.png" },
+    { "template": "logo-mark", "out": "brand/logo-mark.png" },
+    { "template": "wordmark", "out": "brand/wordmark-white.png" },
+    { "template": "wordmark", "out": "brand/wordmark-black.png", "props": { "color": "#0A0A0A" } },
+    { "template": "watermark", "out": "brand/watermark-150.png" },
+    { "template": "banner", "out": "brand/banner-2560x1440.png" },
+    { "template": "banner", "out": "brand/banner-2560x1440-GUIDES.png", "props": { "guides": true } }
+  ]
+}

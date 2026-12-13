@@ -1,0 +1,29 @@
+{
+  "items": [
+    { "template": "card", "out": "library/card-fact.png", "props": { "kind": "fact", "text": "Verified fact goes here, with the *key number* in cyan.", "source": "Outlet, \"Headline\", 1 Jan 2027" } },
+    { "template": "card", "out": "library/card-whatif.png", "props": { "kind": "whatif", "text": "What if the real reason is *something else entirely?*" } },
+    { "template": "card", "out": "library/card-take.png", "props": { "kind": "take", "text": "Our opinion, in one *sharp* line." } },
+    { "template": "card", "out": "library/card-steelman.png", "props": { "kind": "steelman", "text": "The best argument against our take goes *here.*", "source": "Named, published critic" } },
+    { "template": "card", "out": "library/card-fact-lower.png", "props": { "kind": "fact", "position": "lower", "size": 52, "text": "Lower-screen version for when the B-roll *must stay visible.*", "source": "Outlet, date" } },
+    { "template": "data-card", "out": "library/data-card.png", "props": { "title": "Worked example", "rows": [["Label one", "$1,000"], ["Label two", "5%"], ["Result", "$50", true]], "note": "Illustrative figures" } },
+    { "template": "lower-third", "out": "library/lower-third.png", "props": { "name": "YOUR NAME", "title": "Host, Red Ticker" } },
+    { "template": "source-tag", "out": "library/source-tag.png", "props": { "source": "Reuters, \"Headline here\"", "date": "1 Jan 2027" } },
+    { "template": "text-pop", "out": "library/text-pop-black.png", "props": { "text": "SAME *WEEK.*" } },
+    { "template": "text-pop", "out": "library/text-pop-yellow.png", "props": { "text": "NOT *A* COINCIDENCE?", "style": "yellow" } },
+    { "template": "step-card", "out": "library/step-card.png", "props": { "number": "1", "label": "STEP", "sub": "Short explanation of the step" } },
+    { "template": "scenario-split", "out": "library/scenario-split.png", "props": { "a": "The generous explanation goes here.", "b": "The cynical explanation goes *here.*", "question": "Which one do *you* believe?" } },
+    { "template": "you-decide", "out": "library/you-decide.png", "props": { "a": "OPTION A", "aSub": "One line explaining A", "b": "OPTION B", "bSub": "One line explaining B" } },
+    { "template": "ticker-crawl", "out": "library/ticker-crawl-3840.png", "props": { "label": "RED TICKER", "items": ["Real, sourced headline one", "Real, sourced headline two", "Real, sourced headline three"] } },
+    { "template": "end-screen", "out": "library/end-screen.png" },
+    { "template": "end-screen", "out": "library/end-screen-GUIDES.png", "props": { "guides": true } },
+    { "template": "shorts-hook", "out": "library/shorts-hook.png", "props": { "hook": "HOOK TEXT GOES *HERE*", "kicker": "SOURCE: Outlet, date" } },
+    { "template": "shorts-ab", "out": "library/shorts-ab.png", "props": { "question": "Your debate *question?*", "a": "YES", "b": "NO" } },
+    { "template": "shorts-caption", "out": "library/shorts-caption-style.png", "props": { "lines": ["THEY SAID", "*AI.*"] } },
+    { "template": "shorts-safezone", "out": "library/shorts-safezone-GUIDE.png" },
+    { "template": "thumb-split", "out": "library/thumb-L1-split.png", "props": { "text": "THEY *KNEW*" } },
+    { "template": "thumb-then-now", "out": "library/thumb-L2-then-now.png", "props": { "quote": "I'D NEVER", "text": "*THEN THIS*" } },
+    { "template": "thumb-map", "out": "library/thumb-L3-map.png", "props": { "text": "*NEXT?*", "hot": { "x": 470, "y": 300 } } },
+    { "template": "thumb-detail", "out": "library/thumb-L4-detail.png", "props": { "text": "*PAGE 47*", "doc": { "title": "ANNUAL REPORT", "subtitle": "Notes to the accounts", "rows": [["Line item", "$1.2B"], ["Buried line", "$0", true], ["Another line", "14%"]] }, "arrow": { "x": 1160, "y": 470, "len": 320, "angle": 180 } } },
+    { "template": "thumb-versus", "out": "library/thumb-L5-versus.png" }
+  ]
+}
