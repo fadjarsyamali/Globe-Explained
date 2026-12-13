@@ -51,6 +51,10 @@ const ICONS = {
   grave: `<path d="M44 140 V66 a36 36 0 0 1 72 0 V140 Z" fill="#fff"/><rect x="28" y="136" width="104" height="10" fill="#fff"/><text x="80" y="100" text-anchor="middle" font-family="Anton" font-size="26" fill="#0A0A0A">R.I.P.</text>`,
   chip: `<rect x="40" y="40" width="80" height="80" rx="8" fill="#fff"/><rect x="58" y="58" width="44" height="44" fill="#0A0A0A"/>${[50, 70, 90, 110].map((v) => `<rect x="${v - 4}" y="22" width="8" height="18" fill="#fff"/><rect x="${v - 4}" y="120" width="8" height="18" fill="#fff"/><rect x="22" y="${v - 4}" width="18" height="8" fill="#fff"/><rect x="120" y="${v - 4}" width="18" height="8" fill="#fff"/>`).join('')}`,
   phone: `<rect x="50" y="18" width="60" height="124" rx="12" fill="#fff"/><rect x="58" y="32" width="44" height="88" fill="#0A0A0A"/>`,
+  person: `<circle cx="80" cy="52" r="28" fill="#fff"/><path d="M30 142 C30 100 52 88 80 88 C108 88 130 100 130 142 Z" fill="#fff"/>`,
+  briefcase: `<rect x="22" y="56" width="116" height="80" rx="10" fill="#fff"/><path d="M58 56 V40 h44 V56" fill="none" stroke="#fff" stroke-width="10"/><rect x="22" y="86" width="116" height="8" fill="#0A0A0A"/>`,
+  crown: `<path d="M24 124 L32 52 L60 84 L80 40 L100 84 L128 52 L136 124 Z" fill="#fff"/><rect x="24" y="128" width="112" height="12" fill="#fff"/>`,
+  robot: `<rect x="34" y="50" width="92" height="76" rx="14" fill="#fff"/><circle cx="62" cy="84" r="10" fill="#0A0A0A"/><circle cx="98" cy="84" r="10" fill="#0A0A0A"/><rect x="60" y="106" width="40" height="7" fill="#0A0A0A"/><rect x="76" y="24" width="8" height="26" fill="#fff"/><circle cx="80" cy="22" r="9" fill="#fff"/>`,
   dollar: `<text x="80" y="128" text-anchor="middle" font-family="Anton" font-size="120" fill="#fff">$</text>`,
 };
 const icon = (name, size = 160) => `<svg viewBox="0 0 160 160" width="${size}" height="${size}">${ICONS[name] || ICONS.dollar}</svg>`;
@@ -122,15 +126,15 @@ ${p.source ? `<div class="mono" style="font-size:26px;color:var(--smoke);margin-
 
 // Worked-example / data card. props: {tag, title, rows:[[label,value,highlight?]], note, verify}
 templates['data-card'] = (p) => {
-  const k = KIND.example;
+  const k = KIND[p.kind || 'example'];
   const rows = (p.rows || []).map(([l, v, hi]) => `<div style="display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:2px dashed rgba(255,255,255,.15)">
-<span class="mono" style="font-size:36px;color:#cfd3d8">${esc(l)}</span><span class="mono" style="font-weight:700;font-size:48px;color:${hi ? C.yellow : '#fff'}">${esc(v)}</span></div>`).join('');
+<span class="mono" style="font-size:36px;color:#cfd3d8">${esc(l)}</span><span class="mono" style="font-weight:700;font-size:48px;white-space:nowrap;color:${hi ? C.yellow : '#fff'}">${esc(v)}</span></div>`).join('');
   return {
     w: 1920, h: 1080, transparent: true, css: '',
     html: `<div class="abs" style="left:50%;top:50%;transform:translate(-50%,-50%);width:1300px">
-<div style="display:inline-block;background:${k.color};color:#000;font:900 34px Inter;letter-spacing:.08em;padding:10px 22px">${esc(p.tag || k.tag)}</div>
+<div style="display:inline-block;background:${k.color};color:${k.tagText};font:900 34px Inter;letter-spacing:.08em;padding:10px 22px">${esc(p.tag || k.tag)}</div>
 <div style="background:rgba(30,35,41,.96);border-left:12px solid ${k.color};padding:40px 60px 36px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
-${p.title ? `<div style="font:800 48px Inter;margin-bottom:14px">${rich(p.title, 'cyan')}</div>` : ''}${rows}
+${p.title ? `<div style="font:800 48px Inter;margin-bottom:14px">${rich(p.title, k.accent)}</div>` : ''}${rows}
 ${p.note ? `<div class="mono" style="font-size:24px;color:var(--smoke);margin-top:22px">${esc(p.note)}</div>` : ''}</div></div>${verifyStamp(p.verify)}`,
   };
 };
@@ -344,13 +348,13 @@ templates['thumb-steps'] = (p) => {
   const hi = p.highlight ?? steps.length - 1;
   const cols = steps.map((s, i) => `<div style="width:300px;display:flex;flex-direction:column;align-items:center;position:relative">
 <div style="width:230px;height:230px;border-radius:50%;background:${i === hi ? '#2a0b0b' : '#1E2329'};display:flex;align-items:center;justify-content:center;border:6px solid #3b4450">${icon(s.icon, 150)}</div>
-<div class="anton" style="font-size:72px;margin-top:22px;color:${i === hi ? C.yellow : '#fff'}">${i + 1}. ${esc(s.label)}</div></div>`).join('');
+<div class="anton" style="font-size:66px;margin-top:22px;white-space:nowrap;color:${i === hi ? C.yellow : '#fff'}">${i + 1}. ${esc(s.label)}</div></div>`).join('');
   return thumb(`
 <div class="abs grid-bg" style="inset:0;background-color:#0A0A0A"></div>
-<div class="abs" style="left:0;right:0;top:240px;display:flex;justify-content:center;gap:90px">${cols}</div>
-${arrow({ x: 390, y: 361, len: 110, angle: 0, scale: 0.55 })}${arrow({ x: 775, y: 361, len: 110, angle: 0, scale: 0.55 })}
-${ring({ x: 250 + hi * 390, y: 361, r: 138, width: 14 })}
-<div class="abs top" style="left:0;right:0;top:40px;text-align:center">${textBox(p.text || 'STEP 3*?!*', { size: p.size || 130 })}</div>
+<div class="abs" style="left:0;right:0;top:250px;display:flex;justify-content:center;gap:90px">${cols}</div>
+${arrow({ x: 390, y: 371, len: 110, angle: 0, scale: 0.55 })}${arrow({ x: 775, y: 371, len: 110, angle: 0, scale: 0.55 })}
+${ring({ x: 250 + hi * 390, y: 371, r: 138, width: 14 })}
+<div class="abs top" style="left:0;right:0;top:78px;text-align:center">${textBox(p.text || 'STEP 3*?!*', { size: p.size || 130 })}</div>
 ${seriesTag(p.series)}`);
 };
 

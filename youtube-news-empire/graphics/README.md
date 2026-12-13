@@ -8,7 +8,8 @@ graphics/
 ├── jobs/
 │   ├── brand.json     ← avatar, logo, wordmark, watermark, banner
 │   ├── library.json   ← one example of every template (copy from here)
-│   └── lf-01.json     ← everything for LF-01 "Buy, Borrow, Die"
+│   ├── lf-01.json     ← everything for LF-01 "Buy, Borrow, Die"
+│   └── lf-02.json     ← everything for LF-02 "Which Jobs Is AI Actually Replacing?"
 ├── images/            ← drop your photos/cutouts here (face, documents…)
 ├── src/               ← templates + brand tokens (colours, fonts)
 ├── fonts/             ← Anton, Inter, JetBrains Mono, Montserrat (OFL licences included)
@@ -62,7 +63,7 @@ Puts a pink **VERIFY BEFORE USE** stamp on a card. Use it on any card with a fig
 | Template | Props | When in the script |
 |----------|-------|--------------------|
 | `card` | `kind` (`fact` · `whatif` · `take` · `steelman`), `text`, `source`, `tag`, `position: "lower"`, `size`, `verify` | 🟦 FACT = sourced fact · 🟨 WHAT IF = labelled theory · 🟥 OUR TAKE = opinion · ⬜ THE OTHER SIDE = steelman |
-| `data-card` | `title`, `rows: [[label, value, highlight?]]`, `note`, `verify` | Worked examples, numbers |
+| `data-card` | `title`, `rows: [[label, value, highlight?]]`, `note`, `kind` (colour: `example` · `fact` · `take`), `tag`, `verify` | Worked examples, numbers |
 | `lower-third` | `name`, `title` | Names of people speaking in clips, or the host |
 | `source-tag` | `source`, `date` | Bottom-left source line under any clip or screenshot |
 | `text-pop` | `text`, `size`, `style: "yellow"` | The punchy on-screen phrases marked `[T: …]` in scripts |
@@ -96,7 +97,7 @@ Puts a pink **VERIFY BEFORE USE** stamp on a card. Use it on any card with a fig
 
 All thumbnails accept `series` (e.g. `"THE BILLIONAIRE PLAYBOOK"`), which adds the red series tag. Use it on every episode of a series so the videos are recognisable as a set.
 
-**Built-in icons:** `bag`, `bank`, `grave`, `chip`, `phone`, `dollar`.
+**Built-in icons:** `bag`, `bank`, `grave`, `chip`, `phone`, `dollar`, `person`, `briefcase`, `crown`, `robot`.
 
 ## Rules baked into the templates
 - **Colours mean something:** cyan = verified fact, yellow = theory, red = opinion. Never put an opinion on a cyan card.

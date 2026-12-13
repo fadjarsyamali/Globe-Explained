@@ -240,7 +240,7 @@ Each brief fills the template in `03`. Hook = first 30 s. Gap = the "doesn't add
 | S-01 | LF-01 | "HOW BILLIONAIRES PAY LESS TAX THAN YOU (LEGALLY)" | Close it or leave it? |
 | S-02 | LF-01 | "STEP 3 IS THE CRAZIEST" | Fair or not? |
 | S-03 | LF-02 | "AI ISN'T COMING FOR YOUR JOB. IT'S COMING FOR THIS." | Seen it at work? Y/N |
-| S-04 | LF-02 | "THE '300 MILLION JOBS' STAT IS WRONG" | Who do you believe? |
+| S-04 | LF-02 | "EVERYONE MISREADS THE '300 MILLION JOBS' STAT" | Hype or real? |
 | S-05 | LF-03 | "THEY GOT A LAYOFF EMAIL. HE GOT A RAISE." | Cap it: yes or no? |
 | S-06 | LF-04 | "YOUR CHATBOT HAS AN ELECTRICITY BILL. GUESS WHO PAYS." | Worth it? |
 | S-07 | LF-05 | "THE BILLION-DOLLAR PLEDGE NOBODY CHECKS" | Generous or strategic? |
