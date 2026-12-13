@@ -1,5 +1,7 @@
 # 01 — Brand Identity
 
+> 🔒 **LOCKED:** Channel name **Red Ticker** (@RedTicker) · Launch angle **A: Billionaires & AI** (Pillars 1 + 2 = 80% of output for the first 30 days). Launch kit: `06_red_ticker_launch_kit.md`.
+
 > **Positioning in one line:** *The headline is where the story starts. We cover what comes after.*
 > A fast, loud, opinionated global commentary channel that gives viewers the bigger picture and a strong take, and then hands the verdict back to them in the comments.
 
