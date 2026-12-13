@@ -2,7 +2,7 @@
 
 **Series:** The Billionaire Playbook · Episode 1
 **Pillar:** 1 (Billionaires & Big Tech)
-**Runtime target:** 9:00–9:30 · ~1,400 spoken words at ~160 wpm (≈8:45 of voice + ~15 s of visual beats)
+**Runtime target:** ≈9:00 · ~1,400 spoken words at ~160 wpm (≈8:45 of voice + ~15 s of visual beats)
 **Status:** Script v1, ready for fact-check. Every `[VERIFY]` tag must be checked against the source listed before recording.
 
 ---
