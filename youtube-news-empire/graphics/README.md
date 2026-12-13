@@ -13,7 +13,7 @@ graphics/
 ├── images/            ← drop images here (documents, licensed editorial photos…)
 ├── src/               ← templates + brand tokens (colours, fonts)
 ├── fonts/             ← Anton, Inter, JetBrains Mono, Montserrat (OFL licences included)
-└── out/               ← rendered PNGs  (out/_overview.png = contact sheet)
+└── out/               ← rendered PNGs, created on your computer by render.js (not stored in Git)
 ```
 
 ## Quick start
