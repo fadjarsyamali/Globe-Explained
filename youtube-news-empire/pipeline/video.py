@@ -115,17 +115,17 @@ def subtitle_chunks(sents, max_chars=84):
     """Sentence timings -> short subtitle events (max two lines), timed by character share."""
     ev = []
     for se in sents:
-        words, chunks, cur = se["display"].split(), [], ""
-        for w in words:
-            if cur and len(cur) + 1 + len(w) > max_chars:
+        words = se["display"].split()
+        n = max(1, -(-len(se["display"]) // max_chars))  # chunks needed
+        target, chunks, cur = len(se["display"]) / n, [], ""
+        for w in words:  # balanced split, preferring to break after punctuation
+            if cur and len(chunks) < n - 1 and (len(cur) + len(w) > target or
+                                                (len(cur) > target * 0.6 and cur[-1] in ",;:")):
                 chunks.append(cur); cur = w
             else:
                 cur = f"{cur} {w}".strip()
         if cur:
             chunks.append(cur)
-        if len(chunks) > 1 and len(chunks[-1]) < 18:  # no orphan words on their own
-            last = chunks.pop()
-            chunks[-1] += " " + last
         total, cum, dur = sum(len(c) for c in chunks) or 1, 0, se["end"] - se["start"]
         for c in chunks:
             a = se["start"] + dur * cum / total
