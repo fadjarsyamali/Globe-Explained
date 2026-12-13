@@ -1,45 +1,311 @@
 {
   "episode": "LF-01 Buy, Borrow, Die (see ../scripts/LF-01_buy_borrow_die.md)",
   "items": [
-    { "template": "thumb-detail", "out": "lf-01/thumb-A-zero-income.png", "props": {
-        "series": "THE BILLIONAIRE PLAYBOOK", "text": "*$0*\nINCOME",
-        "doc": { "title": "SECURED LOAN AGREEMENT", "subtitle": "Collateral: listed company shares",
-                 "rows": [["Loan amount", "$100,000,000"], ["Collateral", "SHARES"], ["Interest", "~5%"], ["Taxable as income", "$0", true]] },
-        "arrow": { "x": 1190, "y": 540, "len": 360, "angle": 172 } } },
-    { "template": "thumb-split", "out": "lf-01/thumb-B-never-sell.png", "props": {
-        "series": "THE BILLIONAIRE PLAYBOOK", "face": "images/host-sceptical.png", "builtin": "certificates",
-        "circle": { "x": 1080, "y": 430, "r": 150 }, "text": "NEVER *SELL*" } },
-    { "template": "thumb-steps", "out": "lf-01/thumb-C-step-3.png", "props": { "series": "THE BILLIONAIRE PLAYBOOK", "text": "STEP 3*?!*" } },
-
-    { "template": "card", "out": "lf-01/01-fact-propublica.png", "props": { "kind": "fact", "verify": true,
+    {
+      "template": "thumb-detail",
+      "out": "lf-01/thumb-A-zero-income.png",
+      "props": {
+        "series": "THE BILLIONAIRE PLAYBOOK",
+        "text": "*$0*\nINCOME",
+        "doc": {
+          "title": "SECURED LOAN AGREEMENT",
+          "subtitle": "Collateral: listed company shares",
+          "rows": [
+            [
+              "Loan amount",
+              "$100,000,000"
+            ],
+            [
+              "Collateral",
+              "SHARES"
+            ],
+            [
+              "Interest",
+              "~5%"
+            ],
+            [
+              "Taxable as income",
+              "$0",
+              true
+            ]
+          ]
+        },
+        "arrow": {
+          "x": 1190,
+          "y": 540,
+          "len": 360,
+          "angle": 172
+        }
+      }
+    },
+    {
+      "template": "thumb-compare",
+      "out": "lf-01/thumb-B-two-rulebooks.png",
+      "props": {
+        "series": "THE BILLIONAIRE PLAYBOOK",
+        "text": "TWO *RULEBOOKS*",
+        "left": {
+          "builtin": "doc",
+          "label": "YOUR PAY",
+          "stamp": "TAXED",
+          "stampY": 425,
+          "stampX": 190,
+          "doc": {
+            "title": "PAYSLIP",
+            "subtitle": "Monthly salary",
+            "rows": [
+              [
+                "Gross pay",
+                "$5,000"
+              ],
+              [
+                "Income tax",
+                "-$600"
+              ]
+            ]
+          }
+        },
+        "right": {
+          "builtin": "certificates",
+          "label": "THEIR *SHARES*",
+          "stamp": "UNTAXED",
+          "stampColor": "#FFD400",
+          "stampY": 440,
+          "stampX": 130
+        }
+      }
+    },
+    {
+      "template": "thumb-steps",
+      "out": "lf-01/thumb-C-step-3.png",
+      "props": {
+        "series": "THE BILLIONAIRE PLAYBOOK",
+        "text": "STEP 3*?!*"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-01/01-fact-propublica.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
         "text": "$401 BILLION wealth growth →\n*$13.6 BILLION* federal income tax\n(25 richest Americans, 2014–2018)",
-        "source": "ProPublica, \"The Secret IRS Files\", 8 Jun 2021" } },
-    { "template": "source-tag", "out": "lf-01/02-source-propublica.png", "props": { "source": "ProPublica, \"The Secret IRS Files\"", "date": "8 Jun 2021" } },
-    { "template": "step-card", "out": "lf-01/03-step-1-buy.png", "props": { "number": "1", "label": "BUY", "sub": "Gains aren't taxed *until you sell.*" } },
-    { "template": "card", "out": "lf-01/04-fact-unrealised.png", "props": { "kind": "fact", "text": "Unrealised gains aren't taxed as *income.*", "source": "IRS Topic No. 409, Capital gains and losses" } },
-    { "template": "step-card", "out": "lf-01/05-step-2-borrow.png", "props": { "number": "2", "label": "BORROW", "sub": "A loan isn't income. *No income tax.*" } },
-    { "template": "text-pop", "out": "lf-01/06-pop-loans.png", "props": { "text": "LOANS ≠ *INCOME*" } },
-    { "template": "data-card", "out": "lf-01/07-data-worked-example.png", "props": {
-        "title": "Worked example", "rows": [["Shares owned", "$10,000,000,000"], ["Borrowed against them", "$100,000,000"], ["Interest at ~5%", "$5,000,000 / yr"], ["Share growth at 7%", "+$700,000,000", true]],
-        "note": "Illustrative figures, not a real person" } },
-    { "template": "step-card", "out": "lf-01/08-step-3-die.png", "props": { "number": "3", "label": "DIE", "sub": "The gain is reset to *zero* for your heirs." } },
-    { "template": "card", "out": "lf-01/09-fact-stepped-up.png", "props": { "kind": "fact", "text": "STEPPED-UP BASIS: the gain is reset to *zero* at death.", "source": "26 U.S. Code § 1014" } },
-    { "template": "card", "out": "lf-01/10-fact-estate-tax.png", "props": { "kind": "fact", "verify": true, "text": "Estate tax: *40%* above roughly $15M per person.", "source": "IRS, Estate tax (2026)" } },
-    { "template": "card", "out": "lf-01/11-whatif.png", "props": { "kind": "whatif", "text": "What if this isn't a loophole at all?\nWhat if it's working *exactly as designed?*" } },
-    { "template": "scenario-split", "out": "lf-01/12-scenarios.png", "props": {
+        "source": "ProPublica, \"The Secret IRS Files\", 8 Jun 2021"
+      }
+    },
+    {
+      "template": "headline-card",
+      "out": "lf-01/01b-headline-propublica.png",
+      "props": {
+        "verify": true,
+        "outlet": "ProPublica",
+        "date": "8 Jun 2021",
+        "kicker": "The Secret IRS Files",
+        "headline": "Trove of Never-Before-Seen Records Reveal How the Wealthiest *Avoid Income Tax*",
+        "size": 62
+      }
+    },
+    {
+      "template": "source-tag",
+      "out": "lf-01/02-source-propublica.png",
+      "props": {
+        "source": "ProPublica, \"The Secret IRS Files\"",
+        "date": "8 Jun 2021"
+      }
+    },
+    {
+      "template": "step-card",
+      "out": "lf-01/03-step-1-buy.png",
+      "props": {
+        "number": "1",
+        "label": "BUY",
+        "sub": "Gains aren't taxed *until you sell.*"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-01/04-fact-unrealised.png",
+      "props": {
+        "kind": "fact",
+        "text": "Unrealised gains aren't taxed as *income.*",
+        "source": "IRS Topic No. 409, Capital gains and losses"
+      }
+    },
+    {
+      "template": "step-card",
+      "out": "lf-01/05-step-2-borrow.png",
+      "props": {
+        "number": "2",
+        "label": "BORROW",
+        "sub": "A loan isn't income. *No income tax.*"
+      }
+    },
+    {
+      "template": "text-pop",
+      "out": "lf-01/06-pop-loans.png",
+      "props": {
+        "text": "LOANS ≠ *INCOME*"
+      }
+    },
+    {
+      "template": "data-card",
+      "out": "lf-01/07-data-worked-example.png",
+      "props": {
+        "title": "Worked example",
+        "rows": [
+          [
+            "Shares owned",
+            "$10,000,000,000"
+          ],
+          [
+            "Borrowed against them",
+            "$100,000,000"
+          ],
+          [
+            "Interest at ~5%",
+            "$5,000,000 / yr"
+          ],
+          [
+            "Share growth at 7%",
+            "+$700,000,000",
+            true
+          ]
+        ],
+        "note": "Illustrative figures, not a real person"
+      }
+    },
+    {
+      "template": "step-card",
+      "out": "lf-01/08-step-3-die.png",
+      "props": {
+        "number": "3",
+        "label": "DIE",
+        "sub": "The gain is reset to *zero* for your heirs."
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-01/09-fact-stepped-up.png",
+      "props": {
+        "kind": "fact",
+        "text": "STEPPED-UP BASIS: the gain is reset to *zero* at death.",
+        "source": "26 U.S. Code § 1014"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-01/10-fact-estate-tax.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
+        "text": "Estate tax: *40%* above roughly $15M per person.",
+        "source": "IRS, Estate tax (2026)"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-01/11-whatif.png",
+      "props": {
+        "kind": "whatif",
+        "text": "What if this isn't a loophole at all?\nWhat if it's working *exactly as designed?*"
+      }
+    },
+    {
+      "template": "scenario-split",
+      "out": "lf-01/12-scenarios.png",
+      "props": {
         "a": "Taxing unsold gains is complicated. Same rules for everyone, just at a bigger scale.",
-        "b": "The rules stay because those who benefit most have the *most influence.*", "question": "Probably a bit of *both.*" } },
-    { "template": "card", "out": "lf-01/13-steelman.png", "props": { "kind": "steelman", "verify": true, "text": "Wealth growth isn't income under *any* tax system on earth.", "source": "Named critique of the \"true tax rate\" method" } },
-    { "template": "text-pop", "out": "lf-01/14-pop-two-systems.png", "props": { "text": "PAYSLIP: TAXED.\nSHARES: *LATER… OR NEVER.*", "size": 120 } },
-    { "template": "card", "out": "lf-01/15-take.png", "props": { "kind": "take", "text": "If you can spend it like income,\nit should be *taxed* like income." } },
-    { "template": "text-pop", "out": "lf-01/16-pop-spend.png", "props": { "text": "SPEND IT LIKE INCOME.\nNEVER *TAXED* LIKE INCOME.", "size": 110 } },
-    { "template": "you-decide", "out": "lf-01/17-you-decide.png", "props": {
-        "a": "CLOSE IT", "aSub": "Borrowing against shares, above a high limit, counts as selling",
-        "b": "LEAVE IT", "bSub": "They'll find another way, and it would hurt founders" } },
-
-    { "template": "shorts-hook", "out": "lf-01/S-01-hook.png", "props": { "hook": "HOW BILLIONAIRES PAY LESS TAX THAN YOU *(LEGALLY)*" } },
-    { "template": "shorts-ab", "out": "lf-01/S-01-ab.png", "props": { "question": "Close it, or *leave it?*", "a": "CLOSE IT", "b": "LEAVE IT" } },
-    { "template": "shorts-hook", "out": "lf-01/S-02-hook.png", "props": { "hook": "STEP 3 IS THE *CRAZIEST* TAX RULE I'VE EVER READ", "kicker": "26 U.S. CODE § 1014" } },
-    { "template": "shorts-ab", "out": "lf-01/S-02-ab.png", "props": { "question": "Fair to families, or *a gift?*", "a": "FAIR", "b": "GIFT" } }
+        "b": "The rules stay because those who benefit most have the *most influence.*",
+        "question": "Probably a bit of *both.*"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-01/13-steelman.png",
+      "props": {
+        "kind": "steelman",
+        "verify": true,
+        "text": "Wealth growth isn't income under *any* tax system on earth.",
+        "source": "Named critique of the \"true tax rate\" method"
+      }
+    },
+    {
+      "template": "text-pop",
+      "out": "lf-01/14-pop-two-systems.png",
+      "props": {
+        "text": "PAYSLIP: TAXED.\nSHARES: *LATER… OR NEVER.*",
+        "size": 120
+      }
+    },
+    {
+      "template": "quote-card",
+      "out": "lf-01/13b-quote-musk.png",
+      "props": {
+        "verify": true,
+        "quote": "For those wondering, I will pay *over $11 billion* in taxes this year.",
+        "who": "Elon Musk",
+        "role": "post on X/Twitter",
+        "source": "Dec 2021"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-01/15-take.png",
+      "props": {
+        "kind": "take",
+        "text": "If you can spend it like income,\nit should be *taxed* like income."
+      }
+    },
+    {
+      "template": "text-pop",
+      "out": "lf-01/16-pop-spend.png",
+      "props": {
+        "text": "SPEND IT LIKE INCOME.\nNEVER *TAXED* LIKE INCOME.",
+        "size": 110
+      }
+    },
+    {
+      "template": "you-decide",
+      "out": "lf-01/17-you-decide.png",
+      "props": {
+        "a": "CLOSE IT",
+        "aSub": "Borrowing against shares, above a high limit, counts as selling",
+        "b": "LEAVE IT",
+        "bSub": "They'll find another way, and it would hurt founders"
+      }
+    },
+    {
+      "template": "shorts-hook",
+      "out": "lf-01/S-01-hook.png",
+      "props": {
+        "hook": "HOW BILLIONAIRES PAY LESS TAX THAN YOU *(LEGALLY)*"
+      }
+    },
+    {
+      "template": "shorts-ab",
+      "out": "lf-01/S-01-ab.png",
+      "props": {
+        "question": "Close it, or *leave it?*",
+        "a": "CLOSE IT",
+        "b": "LEAVE IT"
+      }
+    },
+    {
+      "template": "shorts-hook",
+      "out": "lf-01/S-02-hook.png",
+      "props": {
+        "hook": "STEP 3 IS THE *CRAZIEST* TAX RULE I'VE EVER READ",
+        "kicker": "26 U.S. CODE § 1014"
+      }
+    },
+    {
+      "template": "shorts-ab",
+      "out": "lf-01/S-02-ab.png",
+      "props": {
+        "question": "Fair to families, or *a gift?*",
+        "a": "FAIR",
+        "b": "GIFT"
+      }
+    }
   ]
 }

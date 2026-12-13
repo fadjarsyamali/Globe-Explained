@@ -10,7 +10,7 @@ graphics/
 │   ├── library.json   ← one example of every template (copy from here)
 │   ├── lf-01.json     ← everything for LF-01 "Buy, Borrow, Die"
 │   └── lf-02.json     ← everything for LF-02 "Which Jobs Is AI Actually Replacing?"
-├── images/            ← drop your photos/cutouts here (face, documents…)
+├── images/            ← drop images here (documents, licensed editorial photos…)
 ├── src/               ← templates + brand tokens (colours, fonts)
 ├── fonts/             ← Anton, Inter, JetBrains Mono, Montserrat (OFL licences included)
 └── out/               ← rendered PNGs  (out/_overview.png = contact sheet)
@@ -36,7 +36,7 @@ Rendering all 56 graphics takes about 10 seconds. Then open `out/_overview.png` 
 
 1. Copy `jobs/lf-01.json` to `jobs/lf-02.json`.
 2. Change every `"out"` path to `lf-02/...` and rewrite the `"text"`, `"source"` and so on.
-3. Put any photos in `images/` and reference them (e.g. `"face": "images/host-shocked.png"`). If a file is missing, the template draws a labelled placeholder so you can still check the layout.
+3. Put any images in `images/` and reference them (e.g. `"image": "images/filing-page-47.png"`). Red Ticker is faceless: use objects, icons, documents or licensed editorial photos of the public figures in the story, never your own face. If a file is missing, the template draws a labelled placeholder so you can still check the layout.
 4. `node render.js jobs/lf-02.json`
 5. Drag the PNGs from `out/lf-02/` into your editor.
 
@@ -67,6 +67,8 @@ Puts a pink **VERIFY BEFORE USE** stamp on a card. Use it on any card with a fig
 | `lower-third` | `name`, `title` | Names of people speaking in clips, or the host |
 | `source-tag` | `source`, `date` | Bottom-left source line under any clip or screenshot |
 | `text-pop` | `text`, `size`, `style: "yellow"` | The punchy on-screen phrases marked `[T: …]` in scripts |
+| `headline-card` | `outlet`, `headline`, `date`, `kicker`, `size`, `verify` | Replaces website screenshots. **The headline must be copied word for word from the real article** |
+| `quote-card` | `quote`, `who`, `role`, `source`, `size`, `verify` | Public statements by CEOs, officials and so on. Exact wording only |
 | `ticker-crawl` | `label`, `items[]` | 3840 px wide: animate its X position from 0 to −1920 over ~10 s. Real headlines only |
 
 ### Full-screen cards: 1920×1080, opaque
@@ -94,6 +96,7 @@ Puts a pink **VERIFY BEFORE USE** stamp on a card. Use it on any card with a fig
 | `thumb-detail` | 4 Arrow & Detail | `doc: {title, subtitle, rows}` (drawn document) **or** `image` (your screenshot), `arrow: {x,y,len,angle}`, `circle`, `text` |
 | `thumb-steps` | 4 variant | `steps: [{icon,label}]`, `highlight`, `text` |
 | `thumb-versus` | 5 Versus | `a`, `b`, `text` (always a question) |
+| `thumb-compare` | 6 Compare (**faceless default**) | `left` / `right`: each `{icon \| builtin: "doc" \| "certificates" \| image, doc, label, stamp, stampColor, stampX, stampY, ring}`, `text`, `divider: "vs" \| "bolt"` |
 
 All thumbnails accept `series` (e.g. `"THE BILLIONAIRE PLAYBOOK"`), which adds the red series tag. Use it on every episode of a series so the videos are recognisable as a set.
 

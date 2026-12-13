@@ -112,13 +112,15 @@ Each pillar has a mix of **evergreen** and **trending** angles, Tier-1 appeal, a
 
 ---
 
-## 3. Thumbnail Blueprint: Five Repeatable Layouts
+## 3. Thumbnail Blueprint: Six Repeatable Layouts
+
+> **Red Ticker is a faceless channel.** No host face anywhere. Thumbnails use **objects, documents, icons, maps and stamps**, plus licensed **editorial photos of the public figures in the story** when the story is about them. Layout 6 (Compare) is the default for explainers. Every layout is a ready template in `graphics/`.
 
 **Universal specs:**
 - 1280 × 720 px, under 2 MB, JPG/PNG.
 - **Test at 160 × 90 px** (shrink it on your phone). If you can't read it, start again.
 - **2–4 words maximum.** Text must *add* something the title doesn't say.
-- One focal point. Faces at 30–40% of the frame. Eyes visible.
+- One focal point. If a real public figure's editorial photo is used, the face fills 30–40% of the frame, eyes visible. Otherwise one big object or icon does the same job.
 - Raise saturation +15–20% and add a subtle vignette; look for colour contrast against YouTube's white/dark UI.
 - Keep the bottom-right corner clear (the duration stamp covers it).
 - **Faces of real people:** use editorial/news photos you're entitled to use (licensed, Creative Commons with attribution where required, or your own screenshot of footage you're commenting on, which is a fair use judgement). **No AI-generated "realistic" images of real people doing things they didn't do.** That breaks YouTube's misleading content and AI-disclosure rules and is a strong defamation risk.
@@ -136,7 +138,7 @@ Each pillar has a mix of **evergreen** and **trending** angles, Tier-1 appeal, a
 └───────────────────┴──────────────────┘
 ```
 - **Use for:** Pillars 1, 2, 5.
-- **Face:** Host or presenter avatar with a shocked/sceptical look, or a real public figure's press photo.
+- **Left half:** a licensed editorial photo of the public figure in the story (shocked/sceptical moment from a real event), **or** a big drawn object or icon (faceless default). Never your own face, never an AI-faked person.
 - **Text:** 2 words, yellow on black box, e.g. "THEY KNEW".
 
 ### Layout 2: "Then vs. Now" (Receipts)
@@ -188,14 +190,27 @@ Each pillar has a mix of **evergreen** and **trending** angles, Tier-1 appeal, a
 - **Use for:** Feuds, company vs. regulator, country vs. country.
 - **Text:** a question, never a verdict ("WHO WINS?", not "A IS A FRAUD").
 
-### Expression Library (host/presenter or avatar)
-| Emotion | Use for | Direction |
-|---------|---------|-----------|
-| Shocked (mouth open, eyebrows up) | Big reveals | Exaggerate it; thumbnails are tiny |
-| Sceptical (one brow raised, side-eye) | Hypocrisy, "doesn't add up" | Best for this brand: smart, not dumb |
-| Serious/grave (direct eye contact, no smile) | Geopolitics, AI risk | Signals importance |
-| Smug/knowing smirk | "I told you so" predictions | Use sparingly |
-| Pointing at the object | Layouts 1 and 4 | Guides the eye to the detail |
+### Layout 6: "The Compare" (faceless default)
+```
+┌───────────────────┬──────────────────┐
+│  LABEL A          │        LABEL *B* │
+│  [object / doc /  (VS)  object / doc │
+│   icon] STAMP     │   / icon] STAMP  │
+│        "TWO RULEBOOKS" (question/claim)│
+└───────────────────┴──────────────────┘
+```
+- **Use for:** Any "X vs Y" story: your pay vs their shares, junior vs AI, promise vs action.
+- **Template:** `thumb-compare` (icons, drawn documents, share certificates, or your own image on each side; rubber stamps like TAXED / UNTAXED).
+
+### Visual Subject Library (replaces facial expressions on a faceless channel)
+| Emotion you want | Faceless subject | Example |
+|------------------|------------------|---------|
+| Shock / reveal | A document with one line highlighted + a red arrow | "PAGE 47", "$0" |
+| Hypocrisy | Two objects with contradicting stamps | Payslip TAXED vs shares UNTAXED |
+| Threat / worry | Icon in a red ring, dark background | Robot circled, "WHO GETS HIRED?" |
+| Geopolitical tension | Glowing hotspot on a map | Chip on a map, "CHOKEPOINT" |
+| Power / wealth | Crown, vault, share certificates, padlock | "NEVER SELL" |
+| A real public figure's story | Licensed editorial photo of that person (never AI-faked) | Layout 1 or 5 with editorial photos |
 
 ### Thumbnail Production Checklist
 - [ ] Readable at 160 × 90

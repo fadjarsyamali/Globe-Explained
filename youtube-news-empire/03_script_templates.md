@@ -48,7 +48,7 @@ Mid-rolls are available on videos **8:00+**. Place them manually at **natural cl
 > **Hypothetical scenario for training only.** "Meridian Bank", "Dana Whitlock" and all figures below are fictional. When you make a real version, every `[SOURCE]` must be a real published report and every fact must be checked.
 
 **Title:** *The Real Reason This Bank Is Replacing 12,000 Jobs With AI*
-**Thumbnail:** Layout 1. Sceptical host face + a bank logo with a red circle around "AI". Text: **"SAME WEEK?"**
+**Thumbnail:** Layout 6 (Compare, faceless). Left: a layoff letter stamped "12,000". Right: a pay cheque stamped "RECORD". Text: **"SAME WEEK?"**
 **Pillar:** 1 + 2 (Billionaire/Big Tech × AI Future Shock)
 **Runtime target:** 9:10 · ~1,450 words
 
@@ -128,7 +128,7 @@ Let's play it out. Two scenarios.
 
 **Scenario B**, the cynical one: The bank needed to cut costs to hit targets. "We're firing twelve thousand people" is a terrible headline. "We're embracing AI" is a great one: the stock goes up instead of down. The executive package rewards exactly that outcome. And by the time anyone checks how much of it was really AI, it's 2029 and nobody remembers.
 
-*[Visual: Host on camera / avatar, slower pace.]*
+*[Visual: Faceless "breath" beat: slow push-in on B-roll of a bank tower at night, slower pace, music drops.]*
 
 Here's why I lean, slightly, toward something in between. And it's three things that are all on the record.
 
@@ -219,7 +219,7 @@ See you on the other side of the headline.
 | 15.0 | "And the bonus is tied to cutting costs. Which means fewer people." | Text pop: "FEWER JOBS = BIGGER BONUS" |
 | 21.0 | "But here's the part they didn't put in the press release." | Zoom to page 47 |
 | 24.0 | "Sixty percent of those jobs go to 'third-party providers.' Not robots. Contractors." | Red strike through "AI", "CONTRACTORS" in yellow |
-| 31.0 | "Is it illegal? No. Is it spin? You tell me." | Host side-eye / reaction |
+| 31.0 | "Is it illegal? No. Is it spin? You tell me." | Red text pop: "SPIN?" with a slow zoom |
 | 36.0 | "My take: 'AI' is the new way to make layoffs sound like progress." | Red OUR TAKE card |
 | 42.0 | "Innovation, or cover story? Comment A or B." | Big A / B split |
 | 47.0 | "Because the next time you hear a company say…" | Same headline shot as the opening (loop) |

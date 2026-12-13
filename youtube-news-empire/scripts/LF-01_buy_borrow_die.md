@@ -20,7 +20,7 @@
 | Variant | Layout | Visual | Text |
 |---------|--------|--------|------|
 | A | 4: Arrow & Detail | A loan agreement, a red arrow pointing at the "Income" box with "$0" highlighted in yellow | **"$0 INCOME"** |
-| B | 1: Reaction Split | Host/avatar looking sceptical on the left; on the right a stack of share certificates with a red circle and a padlock | **"NEVER SELL"** |
+| B | `thumb-compare` (faceless) | Left: a payslip stamped TAXED ("YOUR PAY"). Right: share certificates with a padlock, stamped UNTAXED ("THEIR SHARES") | **"TWO RULEBOOKS"** |
 | C | 4: Arrow & Detail | Three icons in a row (shopping bag → bank → gravestone), red arrow along them | **"STEP 3?!"** |
 
 > No photos of named billionaires on the thumbnail for this episode. The video is about a *system*, and a face invites viewers to assume the video accuses that person of wrongdoing.
@@ -59,7 +59,7 @@ That's what makes it interesting. Because there's a three-step playbook that let
 
 Quick context. In 2021, the news organisation ProPublica got hold of years of IRS tax data on the richest people in America.
 
-**[V: ProPublica headline screenshot.] [S: ProPublica, 8 June 2021]**
+**[G: 01b-headline-propublica.png] [S: ProPublica, 8 June 2021]**
 
 Their headline number: between 2014 and 2018, the twenty-five richest Americans saw their wealth grow by a combined four hundred and one billion dollars. They paid thirteen point six billion in federal income tax.
 
@@ -195,7 +195,7 @@ Honestly? I think it's a bit of both. Which is exactly why it's so hard to chang
 
 ### [5:45] POLARIZING TAKE  *(~370 words)*
 
-**[V: Host/avatar on camera, closer framing, slower cutting.]**
+**[V: Faceless "breath" beat: slow push-in on night-time B-roll of a city financial district. Music drops to a low drone; no text for 3 seconds so the take can land.]**
 
 So who's right? Here's my take.
 
@@ -213,11 +213,11 @@ That "three point four percent" number compares tax paid with *wealth growth*. A
 
 Some of these people also pay enormous amounts of tax when they *do* sell. Elon Musk said he'd pay more than eleven billion dollars in tax for 2021, after selling shares.
 
-**[S: Elon Musk, post on X/Twitter, December 2021] [VERIFY]**
+**[G: 13b-quote-musk.png] [S: Elon Musk, post on X/Twitter, December 2021] [VERIFY]**
 
 And taxing unsold gains every year could mean founders are forced to sell shares in their own companies just to pay a tax bill on money they don't have in cash.
 
-**[V: Back to host.]**
+**[V: Back to the dark financial-district B-roll, slow drift. Music builds again.]**
 
 That's fair. All of it.
 

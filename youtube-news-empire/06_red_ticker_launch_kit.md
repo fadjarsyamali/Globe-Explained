@@ -118,13 +118,13 @@ Check the sources, then tell us what you think.
 | # | Day | Series | Title (primary) | Thumbnail |
 |---|-----|--------|-----------------|-----------|
 | LF-01 | Wk1 Mon | Billionaire Playbook | **Buy, Borrow, Die: How Billionaires Avoid Income** | Layout 4. Loan document, red arrow → "$0 INCOME" |
-| LF-02 | Wk1 Wed | Should You Be Worried? | **Which Jobs Is AI Actually Replacing? (Real Data)** | Layout 1. Sceptical face + office worker, text "YOURS?" |
+| LF-02 | Wk1 Wed | Should You Be Worried? | **Which Jobs Is AI Actually Replacing? (Real Data)** | Layout 6 Compare. Person icon vs robot icon, "WHO GETS HIRED?" |
 | LF-03 | Wk1 Fri ⚡ | Billionaire Playbook | **Why CEO Pay Keeps Rising When Layoffs Hit** | Layout 2. Pay chart up / layoff headline. "SAME YEAR" |
 | LF-04 | Wk2 Mon | Should You Be Worried? | **The AI Boom Is Coming for Your Electric Bill** | Layout 3. Glowing data centre, text "YOUR BILL" |
 | LF-05 | Wk2 Wed | Billionaire Playbook | **Philanthropy or Tax Strategy? The Charity Loophole** | Layout 2. Big cheque photo-op / tax form. "WHO WINS?" |
 | LF-06 | Wk2 Fri ⚡ | Should You Be Worried? | **"AI" Is the New Word for Layoffs** | Layout 4. Press release, "AI" circled. "OR IS IT?" |
 | LF-07 | Wk3 Mon | Should You Be Worried? | **Your Data Is For Sale. Here's the Price List.** | Layout 4. Price-tag list. "YOU: $0.003" |
-| LF-08 | Wk3 Wed | Billionaire Playbook | **Stock Buybacks Explained: Where the Money Really Goes** | Layout 1. Cash vortex + face. "NOT YOU" |
+| LF-08 | Wk3 Wed | Billionaire Playbook | **Stock Buybacks Explained: Where the Money Really Goes** | Layout 1 with a drawn object. Cash vortex + share chart. "NOT YOU" |
 | LF-09 | Wk3 Fri ⚡ | Should You Be Worried? | **AI Voice Scams Are Exploding. Should You Be Worried?** | Layout 1. Phone screen "MUM CALLING". "FAKE?" |
 | LF-10 | Wk4 Mon | Billionaire Playbook | **Who Actually Owns the AI Companies?** | Layout 5. Two tech logos with a jagged split. "WHO PAYS?" |
 | LF-11 | Wk4 Wed | Should You Be Worried? | **The AI Chip War Explained in 9 Minutes** | Layout 3. Map, a chip glowing red. "CHOKEPOINT" |

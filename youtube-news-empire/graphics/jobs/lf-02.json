@@ -1,70 +1,363 @@
 {
   "episode": "LF-02 Which Jobs Is AI Actually Replacing? (see ../scripts/LF-02_which_jobs_ai_replacing.md)",
   "items": [
-    { "template": "thumb-steps", "out": "lf-02/thumb-A-first-rung.png", "props": {
-        "series": "SHOULD YOU BE WORRIED?", "text": "THE FIRST *RUNG?*", "highlight": 0,
-        "steps": [{ "icon": "person", "label": "JUNIOR" }, { "icon": "briefcase", "label": "MANAGER" }, { "icon": "crown", "label": "BOSS" }] } },
-    { "template": "thumb-split", "out": "lf-02/thumb-B-yours.png", "props": {
-        "series": "SHOULD YOU BE WORRIED?", "face": "images/host-worried.png", "builtin": "doc",
-        "doc": { "title": "JOB POSTING", "subtitle": "Junior analyst · 0–2 yrs experience", "rotate": 4,
-                 "rows": [["Status", "NOT HIRING", true]], "width": 540, "x": 665, "y": 150, "scale": 1.12 },
-        "circle": { "x": 1093, "y": 350, "r": 135 }, "text": "*YOURS?*" } },
-    { "template": "thumb-detail", "out": "lf-02/thumb-C-misread.png", "props": {
-        "series": "SHOULD YOU BE WORRIED?", "text": "*MISREAD*",
-        "doc": { "title": "THE \"300 MILLION JOBS\" STAT", "subtitle": "What it actually measured",
-                 "rows": [["What people heard", "LOST"], ["What it measured", "EXPOSED", true], ["Likely outcome", "MIXED"]] },
-        "arrow": { "x": 1190, "y": 470, "len": 360, "angle": 176 } } },
-
-    { "template": "card", "out": "lf-02/01-fact-goldman.png", "props": { "kind": "fact", "verify": true,
+    {
+      "template": "thumb-steps",
+      "out": "lf-02/thumb-A-first-rung.png",
+      "props": {
+        "series": "SHOULD YOU BE WORRIED?",
+        "text": "THE FIRST *RUNG?*",
+        "highlight": 0,
+        "steps": [
+          {
+            "icon": "person",
+            "label": "JUNIOR"
+          },
+          {
+            "icon": "briefcase",
+            "label": "MANAGER"
+          },
+          {
+            "icon": "crown",
+            "label": "BOSS"
+          }
+        ]
+      }
+    },
+    {
+      "template": "thumb-compare",
+      "out": "lf-02/thumb-B-who-gets-hired.png",
+      "props": {
+        "series": "SHOULD YOU BE WORRIED?",
+        "text": "WHO GETS *HIRED?*",
+        "left": {
+          "icon": "person",
+          "label": "JUNIOR"
+        },
+        "right": {
+          "icon": "robot",
+          "label": "*AI*",
+          "ring": true
+        }
+      }
+    },
+    {
+      "template": "thumb-detail",
+      "out": "lf-02/thumb-C-misread.png",
+      "props": {
+        "series": "SHOULD YOU BE WORRIED?",
+        "text": "*MISREAD*",
+        "doc": {
+          "title": "THE \"300 MILLION JOBS\" STAT",
+          "subtitle": "What it actually measured",
+          "rows": [
+            [
+              "What people heard",
+              "LOST"
+            ],
+            [
+              "What it measured",
+              "EXPOSED",
+              true
+            ],
+            [
+              "Likely outcome",
+              "MIXED"
+            ]
+          ]
+        },
+        "arrow": {
+          "x": 1190,
+          "y": 470,
+          "len": 360,
+          "angle": 176
+        }
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/01-fact-goldman.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
         "text": "Generative AI could expose the equivalent of\n*300 million* full-time jobs to automation.",
-        "source": "Goldman Sachs, \"The Potentially Large Effects of AI on Economic Growth\", Mar 2023" } },
-    { "template": "text-pop", "out": "lf-02/02-pop-exposed.png", "props": { "text": "EXPOSED ≠ *REPLACED*" } },
-    { "template": "card", "out": "lf-02/03-fact-imf.png", "props": { "kind": "fact", "verify": true,
+        "source": "Goldman Sachs, \"The Potentially Large Effects of AI on Economic Growth\", Mar 2023"
+      }
+    },
+    {
+      "template": "text-pop",
+      "out": "lf-02/02-pop-exposed.png",
+      "props": {
+        "text": "EXPOSED ≠ *REPLACED*"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/03-fact-imf.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
         "text": "~40% of jobs worldwide are exposed to AI.\n*~60%* in advanced economies like the US & UK.",
-        "source": "IMF Staff Discussion Note, \"Gen-AI and the Future of Work\", Jan 2024" } },
-    { "template": "step-card", "out": "lf-02/04-step-1.png", "props": { "number": "1", "kicker": "THING ONE", "label": "THE FORECAST", "sub": "What 1,000+ big employers *say they'll do*" } },
-    { "template": "data-card", "out": "lf-02/05-data-wef.png", "props": { "verify": true, "tag": "FACT", "kind": "fact",
-        "title": "Jobs by 2030 (worldwide)", "rows": [["Created", "+170 million"], ["Displaced", "−92 million"], ["Net change", "+78 million", true]],
-        "note": "SOURCE: World Economic Forum, Future of Jobs Report 2025" } },
-    { "template": "card", "out": "lf-02/06-fact-declining.png", "props": { "kind": "fact", "verify": true, "size": 58,
+        "source": "IMF Staff Discussion Note, \"Gen-AI and the Future of Work\", Jan 2024"
+      }
+    },
+    {
+      "template": "step-card",
+      "out": "lf-02/04-step-1.png",
+      "props": {
+        "number": "1",
+        "kicker": "THING ONE",
+        "label": "THE FORECAST",
+        "sub": "What 1,000+ big employers *say they'll do*"
+      }
+    },
+    {
+      "template": "data-card",
+      "out": "lf-02/05-data-wef.png",
+      "props": {
+        "verify": true,
+        "tag": "FACT",
+        "kind": "fact",
+        "title": "Jobs by 2030 (worldwide)",
+        "rows": [
+          [
+            "Created",
+            "+170 million"
+          ],
+          [
+            "Displaced",
+            "−92 million"
+          ],
+          [
+            "Net change",
+            "+78 million",
+            true
+          ]
+        ],
+        "note": "SOURCE: World Economic Forum, Future of Jobs Report 2025"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/06-fact-declining.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
+        "size": 58,
         "text": "Fastest-declining jobs include *cashiers, data-entry clerks, admin assistants* and *bookkeeping clerks.*",
-        "source": "World Economic Forum, Future of Jobs Report 2025" } },
-    { "template": "step-card", "out": "lf-02/07-step-2.png", "props": { "number": "2", "kicker": "THING TWO", "label": "SAID OUT LOUD", "sub": "Companies are telling us *their plans*" } },
-    { "template": "card", "out": "lf-02/08-fact-klarna.png", "props": { "kind": "fact", "verify": true,
-        "text": "Feb 2024: Klarna says its AI assistant is doing\nthe work of *700* customer service agents.", "source": "Klarna press release, 27 Feb 2024" } },
-    { "template": "card", "out": "lf-02/08b-fact-duolingo.png", "props": { "kind": "fact", "verify": true,
+        "source": "World Economic Forum, Future of Jobs Report 2025"
+      }
+    },
+    {
+      "template": "step-card",
+      "out": "lf-02/07-step-2.png",
+      "props": {
+        "number": "2",
+        "kicker": "THING TWO",
+        "label": "SAID OUT LOUD",
+        "sub": "Companies are telling us *their plans*"
+      }
+    },
+    {
+      "template": "quote-card",
+      "out": "lf-02/07b-quote-ibm.png",
+      "props": {
+        "verify": true,
+        "quote": "I could easily see *30% of that* getting replaced by AI and automation over a five-year period.",
+        "who": "Arvind Krishna",
+        "role": "CEO, IBM",
+        "source": "Bloomberg interview, May 2023"
+      }
+    },
+    {
+      "template": "headline-card",
+      "out": "lf-02/07c-headline-klarna.png",
+      "props": {
+        "verify": true,
+        "outlet": "Klarna press release",
+        "date": "27 Feb 2024",
+        "headline": "Klarna AI assistant handles *two-thirds* of customer service chats in its first month",
+        "size": 64
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/08-fact-klarna.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
+        "text": "Feb 2024: Klarna says its AI assistant is doing\nthe work of *700* customer service agents.",
+        "source": "Klarna press release, 27 Feb 2024"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/08b-fact-duolingo.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
         "text": "Apr 2025: Duolingo's CEO says the company will go *\"AI-first\"* and gradually stop using contractors for work AI can handle.",
-        "source": "Duolingo CEO memo, shared publicly, Apr 2025", "size": 56 } },
-    { "template": "step-card", "out": "lf-02/09-step-3.png", "props": { "number": "3", "kicker": "THING THREE", "label": "THE YOUNG", "sub": "Who the data says is *actually* being hit" } },
-    { "template": "card", "out": "lf-02/10-fact-stanford.png", "props": { "kind": "fact", "verify": true,
+        "source": "Duolingo CEO memo, shared publicly, Apr 2025",
+        "size": 56
+      }
+    },
+    {
+      "template": "quote-card",
+      "out": "lf-02/08c-quote-duolingo.png",
+      "props": {
+        "verify": true,
+        "quote": "We'll gradually stop using contractors to do work that *AI can handle.*",
+        "who": "Luis von Ahn",
+        "role": "CEO, Duolingo",
+        "source": "\"AI-first\" memo, shared publicly, Apr 2025"
+      }
+    },
+    {
+      "template": "step-card",
+      "out": "lf-02/09-step-3.png",
+      "props": {
+        "number": "3",
+        "kicker": "THING THREE",
+        "label": "THE YOUNG",
+        "sub": "Who the data says is *actually* being hit"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/10-fact-stanford.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
         "text": "Workers aged 22–25 in the most AI-exposed jobs:\n*−13%* employment (relative) since late 2022.\nOlder workers in the same jobs: stable.",
-        "source": "Brynjolfsson, Chandar & Chen, Stanford Digital Economy Lab, Aug 2025" } },
-    { "template": "text-pop", "out": "lf-02/11-pop-ladder.png", "props": { "text": "AI IS TAKING\nTHE *BOTTOM RUNG*", "size": 140 } },
-    { "template": "card", "out": "lf-02/12-whatif.png", "props": { "kind": "whatif",
-        "text": "What if AI doesn't fire you?\nWhat if the job you'd have started in\n*just never gets posted?*" } },
-    { "template": "scenario-split", "out": "lf-02/13-scenarios.png", "props": {
+        "source": "Brynjolfsson, Chandar & Chen, Stanford Digital Economy Lab, Aug 2025"
+      }
+    },
+    {
+      "template": "text-pop",
+      "out": "lf-02/11-pop-ladder.png",
+      "props": {
+        "text": "AI IS TAKING\nTHE *BOTTOM RUNG*",
+        "size": 140
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/12-whatif.png",
+      "props": {
+        "kind": "whatif",
+        "text": "What if AI doesn't fire you?\nWhat if the job you'd have started in\n*just never gets posted?*"
+      }
+    },
+    {
+      "template": "scenario-split",
+      "out": "lf-02/13-scenarios.png",
+      "props": {
         "a": "Juniors use AI to learn faster and get promoted sooner. Firms still train people.",
         "b": "Firms stop hiring juniors. In 10 years, there's *nobody trained* to be senior.",
-        "question": "Which way is it *going?*" } },
-    { "template": "card", "out": "lf-02/14-fact-klarna-reverse.png", "props": { "kind": "fact", "verify": true,
+        "question": "Which way is it *going?*"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/14-fact-klarna-reverse.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
         "text": "2025: Klarna says it will hire *human* customer service staff again, after its CEO said a focus on cost had hurt quality.",
-        "source": "Bloomberg interview with Klarna CEO, May 2025", "size": 56 } },
-    { "template": "card", "out": "lf-02/15-steelman.png", "props": { "kind": "steelman", "verify": true,
-        "text": "Across the whole US job market:\n*no clear, broad disruption* from AI so far.", "source": "Yale Budget Lab, Oct 2025" } },
-    { "template": "card", "out": "lf-02/16-fact-atm.png", "props": { "kind": "fact", "verify": true,
-        "text": "After ATMs spread, US bank-teller jobs\n*held up for decades.*", "source": "James Bessen, Boston University" } },
-    { "template": "card", "out": "lf-02/17-take.png", "props": { "kind": "take",
-        "text": "AI won't take most jobs.\nIt'll take *the first rung* of them." } },
-    { "template": "data-card", "out": "lf-02/19-worry-score.png", "props": { "kind": "take", "tag": "OUR TAKE · WORRY SCORE",
-        "title": "Should you be worried?", "rows": [["Mid-career, hard-to-copy skills", "4 / 10"], ["Entry-level: admin, support, junior code", "7 / 10", true]],
-        "note": "Opinion, not career advice" } },
-    { "template": "you-decide", "out": "lf-02/18-you-decide.png", "props": {
-        "a": "MY JOB'S SAFE", "aSub": "AI is a tool. My work is too human or too complex",
-        "b": "I'M SEEING IT", "bSub": "Hiring has slowed or AI does work people used to do" } },
-
-    { "template": "shorts-hook", "out": "lf-02/S-03-hook.png", "props": { "hook": "AI ISN'T COMING FOR YOUR JOB. IT'S COMING FOR *THIS.*" } },
-    { "template": "shorts-ab", "out": "lf-02/S-03-ab.png", "props": { "question": "Seeing this *at work?*", "a": "YES", "b": "NO" } },
-    { "template": "shorts-hook", "out": "lf-02/S-04-hook.png", "props": { "hook": "EVERYONE MISREADS THE *300 MILLION* JOBS STAT" } },
-    { "template": "shorts-ab", "out": "lf-02/S-04-ab.png", "props": { "question": "AI job losses:\nhype or *real?*", "a": "OVERHYPED", "b": "REAL DEAL" } }
+        "source": "Bloomberg interview with Klarna CEO, May 2025",
+        "size": 56
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/15-steelman.png",
+      "props": {
+        "kind": "steelman",
+        "verify": true,
+        "text": "Across the whole US job market:\n*no clear, broad disruption* from AI so far.",
+        "source": "Yale Budget Lab, Oct 2025"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/16-fact-atm.png",
+      "props": {
+        "kind": "fact",
+        "verify": true,
+        "text": "After ATMs spread, US bank-teller jobs\n*held up for decades.*",
+        "source": "James Bessen, Boston University"
+      }
+    },
+    {
+      "template": "card",
+      "out": "lf-02/17-take.png",
+      "props": {
+        "kind": "take",
+        "text": "AI won't take most jobs.\nIt'll take *the first rung* of them."
+      }
+    },
+    {
+      "template": "data-card",
+      "out": "lf-02/19-worry-score.png",
+      "props": {
+        "kind": "take",
+        "tag": "OUR TAKE · WORRY SCORE",
+        "title": "Should you be worried?",
+        "rows": [
+          [
+            "Mid-career, hard-to-copy skills",
+            "4 / 10"
+          ],
+          [
+            "Entry-level: admin, support, junior code",
+            "7 / 10",
+            true
+          ]
+        ],
+        "note": "Opinion, not career advice"
+      }
+    },
+    {
+      "template": "you-decide",
+      "out": "lf-02/18-you-decide.png",
+      "props": {
+        "a": "MY JOB'S SAFE",
+        "aSub": "AI is a tool. My work is too human or too complex",
+        "b": "I'M SEEING IT",
+        "bSub": "Hiring has slowed or AI does work people used to do"
+      }
+    },
+    {
+      "template": "shorts-hook",
+      "out": "lf-02/S-03-hook.png",
+      "props": {
+        "hook": "AI ISN'T COMING FOR YOUR JOB. IT'S COMING FOR *THIS.*"
+      }
+    },
+    {
+      "template": "shorts-ab",
+      "out": "lf-02/S-03-ab.png",
+      "props": {
+        "question": "Seeing this *at work?*",
+        "a": "YES",
+        "b": "NO"
+      }
+    },
+    {
+      "template": "shorts-hook",
+      "out": "lf-02/S-04-hook.png",
+      "props": {
+        "hook": "EVERYONE MISREADS THE *300 MILLION* JOBS STAT"
+      }
+    },
+    {
+      "template": "shorts-ab",
+      "out": "lf-02/S-04-ab.png",
+      "props": {
+        "question": "AI job losses:\nhype or *real?*",
+        "a": "OVERHYPED",
+        "b": "REAL DEAL"
+      }
+    }
   ]
 }

@@ -366,4 +366,57 @@ templates['thumb-versus'] = (p) => thumb(`
 <div class="abs top" style="left:0;right:0;bottom:56px;text-align:center">${textBox(p.text || "WHO'S *LYING?*", { size: p.size || 120 })}</div>
 ${seriesTag(p.series)}`);
 
+// Red rubber stamp, e.g. TAXED / NOT HIRED.
+const stamp = (text, { x, y, rotate = -12, size = 74, color = C.red } = {}) => `<div class="abs top anton" style="left:${x}px;top:${y}px;transform:rotate(${rotate}deg);font-size:${size}px;color:${color};border:8px solid ${color};padding:${size * 0.08}px ${size * 0.2}px 0;background:rgba(10,10,10,.55);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5)">${esc(text)}</div>`;
+
+// One side of a faceless comparison: an icon, a drawn document, share certificates or an image.
+function compareSide(side = {}, x0) {
+  const cx = x0 + 320;
+  let body = '';
+  if (side.builtin === 'doc') body = docComponent({ x: x0 + 70, y: 190, width: 500, rotate: side.rotate ?? -3, ...(side.doc || {}) });
+  else if (side.builtin === 'certificates') body = certificates({ x: x0 + 30, y: 130, scale: 1 });
+  else if (side.image) body = `<div class="abs" style="left:${x0}px;top:0;width:640px;height:720px">${slot(side.image, 'image / editorial photo')}</div>`;
+  else body = `<div class="abs" style="left:${cx - 160}px;top:200px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6))">${icon(side.icon || 'person', 320)}</div>`;
+  return `${body}
+${side.label ? `<div class="abs top anton" style="left:${x0}px;width:640px;top:${side.labelTop ?? 78}px;text-align:center;font-size:${side.labelSize || 84}px;color:${side.labelColor || '#fff'};text-shadow:0 6px 20px rgba(0,0,0,.7)">${rich(side.label)}</div>` : ''}
+${side.stamp ? stamp(side.stamp, { x: x0 + (side.stampX ?? 150), y: side.stampY ?? 420, rotate: side.stampRotate ?? -12, color: side.stampColor || C.red }) : ''}
+${side.ring ? ring({ x: cx, y: 360, r: 168, width: 14 }) : ''}`;
+}
+
+// Faceless comparison (A vs B). props: {left, right, text, textStyle, series, divider: 'vs'|'bolt'}
+// side props: {icon | builtin:'doc'|'certificates' | image, doc, label, stamp, stampColor, stampX, stampY, ring}
+templates['thumb-compare'] = (p) => thumb(`
+<div class="abs" style="left:0;top:0;width:640px;height:720px;background:radial-gradient(circle at 50% 45%,#2c333d,#14181d 75%)"></div>
+<div class="abs" style="left:640px;top:0;width:640px;height:720px;background:radial-gradient(circle at 50% 45%,#4a0d0b,#0A0A0A 75%)"></div>
+${compareSide(p.left, 0)}${compareSide(p.right, 640)}
+${p.divider === 'bolt'
+    ? `<svg class="abs top" style="left:560px;top:0" width="160" height="720" viewBox="0 0 160 720"><polygon points="70,0 110,0 70,200 120,200 50,440 95,440 30,720 60,420 20,420 80,220 40,220" fill="#E10600" stroke="#0A0A0A" stroke-width="6" stroke-linejoin="round"/></svg>`
+    : `<div class="abs top anton" style="left:575px;top:300px;width:130px;height:130px;border-radius:50%;background:var(--red);border:6px solid #0A0A0A;display:flex;align-items:center;justify-content:center;font-size:70px;padding-top:8px">VS</div>`}
+<div class="abs top" style="left:0;right:0;bottom:44px;text-align:center">${textBox(p.text || 'WHO *WINS?*', { size: p.size || 110, style: p.textStyle })}</div>
+${seriesTag(p.series)}`);
+
+// Headline card: our own design that names the outlet, instead of a screenshot of its website.
+// props: {outlet, headline, date, kicker, rotate}
+templates['headline-card'] = (p) => ({
+  w: 1920, h: 1080, transparent: true, css: '',
+  html: `<div class="abs" style="left:50%;top:50%;width:1300px;transform:translate(-50%,-50%) rotate(${p.rotate ?? -1.5}deg);background:#f6f3ea;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:50px 64px 54px;border-top:14px solid var(--red)">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="mono" style="font-weight:700;font-size:30px;color:#22262c;letter-spacing:.08em">${esc((p.outlet || 'OUTLET').toUpperCase())}</span>
+<span class="mono" style="font-size:26px;color:#6b6f76">${esc(p.date || '')}</span></div>
+${p.kicker ? `<div style="font:800 28px Inter;color:var(--red);margin-top:26px;letter-spacing:.06em">${esc(p.kicker.toUpperCase())}</div>` : ''}
+<div style="font:900 ${p.size || 68}px/1.12 Inter;color:#111;margin-top:${p.kicker ? 10 : 28}px">${rich(p.headline || 'Headline goes here', 'red')}</div>
+<div style="margin-top:34px;height:10px;width:70%;background:#d9d4c7"></div><div style="margin-top:14px;height:10px;width:52%;background:#d9d4c7"></div></div>
+${verifyStamp(p.verify)}`,
+});
+
+// Quote card for public statements. props: {quote, who, role, source, verify}
+templates['quote-card'] = (p) => ({
+  w: 1920, h: 1080, transparent: true, css: '',
+  html: `<div class="abs" style="left:50%;top:50%;transform:translate(-50%,-50%);width:1450px;background:rgba(10,10,10,.94);border-left:12px solid var(--cyan);padding:56px 70px 50px 150px;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+<div class="anton abs" style="left:40px;top:10px;font-size:220px;color:var(--cyan);line-height:1">“</div>
+<div style="font:800 ${p.size || 60}px/1.2 Inter">${rich(p.quote || 'Quote goes here', 'cyan')}</div>
+<div style="margin-top:30px;font:800 36px Inter">${esc(p.who || 'Name')}<span style="font-weight:500;color:var(--smoke)">${p.role ? ' · ' + esc(p.role) : ''}</span></div>
+${p.source ? `<div class="mono" style="font-size:26px;color:var(--smoke);margin-top:10px">SOURCE: ${esc(p.source)}</div>` : ''}</div>
+${verifyStamp(p.verify)}`,
+});
+
 module.exports = templates;

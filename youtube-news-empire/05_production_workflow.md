@@ -134,7 +134,7 @@ AI can help: give it your fact sheet + template and ask for a first draft, then 
 
 **Long-form pacing rules:**
 - Visual change every **3–6 s** (cut, zoom, graphic, B-roll, text pop).
-- **Pattern interrupt every 45–60 s:** a sound hit + a full-screen text card, a cut to the host's face, a map animation, a meme-style freeze frame.
+- **Pattern interrupt every 45–60 s:** a sound hit + a full-screen text card, a full-screen quote or headline card, a map animation, a meme-style freeze frame.
 - Zoom-in "punch" (105–115%) on key words.
 - Music: low (-25 to -30 dB under voice), switch tracks at each segment change. **Licensed libraries only** (Epidemic Sound, Artlist, YouTube Audio Library).
 - Sound design: whooshes, risers before reveals, a subtle "news hit" on FACT/TAKE cards.

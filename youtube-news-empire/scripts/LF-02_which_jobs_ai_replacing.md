@@ -21,7 +21,7 @@
 | Variant | Template | Visual | Text |
 |---------|----------|--------|------|
 | A | `thumb-steps` | Career ladder: JUNIOR → MANAGER → BOSS. The first rung is circled in red | **"THE FIRST RUNG?"** |
-| B | `thumb-split` | Your face (worried/sceptical) + a drawn job posting with "Status: NOT HIRING" circled | **"YOURS?"** |
+| B | `thumb-compare` (faceless) | Left: person icon ("JUNIOR"). Right: robot icon ("AI") circled in red | **"WHO GETS HIRED?"** |
 | C | `thumb-detail` | A drawn "what people heard vs. what it measured" sheet, with the arrow on "EXPOSED, not lost" | **"MISREAD"** |
 
 ### Mid-roll placements
@@ -106,7 +106,7 @@ Notice something? These are the jobs where a lot of people *start*. They're the 
 
 **Thing two: companies are saying it out loud.**
 
-**[V: Screenshot of the Bloomberg interview headline.]**
+**[G: 07b-quote-ibm.png]**
 
 In 2023, IBM's chief executive told Bloomberg that hiring for some back-office roles would slow or pause, and that around thirty percent of non-customer-facing roles could be replaced by AI over five years. That's roughly seven thousand eight hundred jobs.
 
@@ -114,13 +114,13 @@ In 2023, IBM's chief executive told Bloomberg that hiring for some back-office r
 
 In early 2024, the payments company Klarna said its AI assistant was doing the work of seven hundred customer service agents.
 
-**[G: 08-fact-klarna.png] [S: Klarna press release, Feb 2024] [VERIFY]**
+**[G: 07c-headline-klarna.png, then 08-fact-klarna.png] [S: Klarna press release, Feb 2024] [VERIFY]**
 
 Remember that one. It comes back later.
 
 And in 2025, Duolingo's chief executive sent a memo, which the company posted publicly, saying Duolingo would become "AI-first" and would gradually stop using contractors for work AI can handle.
 
-**[G: 08b-fact-duolingo.png] [S: Duolingo CEO memo, shared on LinkedIn, Apr 2025] [VERIFY]**
+**[G: 08c-quote-duolingo.png, then 08b-fact-duolingo.png] [S: Duolingo CEO memo, shared on LinkedIn, Apr 2025] [VERIFY]**
 
 Look at who those three examples are about. Back-office staff. Customer service agents. Contractors. Not the executives, not the senior engineers. The people at the *edges* and the *bottom* of the organisation.
 
@@ -180,7 +180,7 @@ That doesn't prove scenario A. But it does tell me companies that replace junior
 
 ### [5:45] SHOULD YOU BE WORRIED? (THE TAKE)  *(~345 words)*
 
-**[V: Host on camera, closer framing.]**
+**[V: Faceless "breath" beat: slow push-in on B-roll of an empty office at night, monitors glowing. Music drops; no text for 3 seconds.]**
 
 So, should you be worried? Here's my score.
 
@@ -274,7 +274,7 @@ This is Red Ticker. The headline is just the beginning.
 - [x] The steelman (Yale, ATMs) is included and taken seriously.
 - [x] The "worry scores" are labelled as opinion on screen.
 - [x] Not financial or career advice. The description says so.
-- [x] Thumbnails: drawn props + your own face only.
+- [x] Thumbnails: drawn props and icons only. No faces.
 
 ## 4. Description
 

@@ -86,8 +86,8 @@
 ### PHASE 3 — MONETIZATION PUSH (Weeks 9–13)
 
 **Week 9: Watch-Hour Sprint**
-- 4 long-form, all 9–12 min. One must be a **premiere** with a live chat hosted by you (premieres concentrate the first hour of views).
-- Start **one livestream** per week (30–60 min "Week in Headlines" with live polls). Public live-stream hours **count toward watch hours** and lift your channel signals.
+- 4 long-form, all 9–12 min. One must be a **premiere**, with you moderating the live chat by typing (no camera needed; premieres concentrate the first hour of views).
+- Start **one faceless livestream** per week (30–60 min "Week in Headlines"): your graphics/headline cards on screen via OBS, your voice (or no voice, with a text Q&A), and live polls. Public live-stream hours **count toward watch hours** and lift your channel signals.
 
 **Week 10: Compilations & Series Arcs**
 - Make one **"Top 10" compilation** long-form (e.g. "10 Times Billionaires Said One Thing and Did Another") built from your own existing content, with new narration and new commentary. It must not be a simple re-upload: add a new intro, transitions and fresh takes.
@@ -130,7 +130,7 @@ Post 3–5 times a week once unlocked:
 
 ### Thumbnail & Title Testing
 - Use YouTube Studio's built-in **Test & Compare** (up to 3 thumbnails, and title testing where available). It picks the winner by **watch time share**, not just CTR, which is the right metric.
-- Test **one variable at a time:** face vs. no face, question vs. statement, yellow word vs. red word.
+- Test **one variable at a time:** object vs. icon, question vs. statement, yellow word vs. red word.
 - Keep a swipe file (spreadsheet): topic | layout | text | CTR | AVD | winner. After 30 tests, you'll have your own formula.
 
 ### Session & Library Signals
