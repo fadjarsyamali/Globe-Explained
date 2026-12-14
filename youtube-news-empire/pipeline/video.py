@@ -96,7 +96,7 @@ class Assets:
         job.write_text(json.dumps({"items": todo}), encoding="utf-8")
         log(f"  rendering {len(todo)} helper graphics…")
         node = shutil.which("node") or "node"
-        subprocess.run([node, "render.js", str(job), "--no-overview", "--quiet"], cwd=GRAPHICS, check=True)
+        run([node, "render.js", str(job), "--no-overview", "--quiet"], tries=2, cwd=GRAPHICS)
 
 
 # ------------------------------------------------------------------ planning
@@ -232,6 +232,20 @@ def plan_short(sm, sid, gdir, assets, broll):
 
 # ------------------------------------------------------------------ rendering
 
+def run(args, tries=5, **kw):
+    """subprocess.run with retries: on Windows, antivirus scanning ffmpeg.exe can briefly
+    make CreateProcess fail with 'Access is denied' (WinError 5)."""
+    import time
+    for i in range(tries):
+        try:
+            return subprocess.run(args, check=True, **kw)
+        except (PermissionError, OSError, subprocess.CalledProcessError) as e:
+            if i == tries - 1:
+                raise
+            print(f"\n  ! {type(e).__name__}: {e}. Retrying in {2 * (i + 1)} s…")
+            time.sleep(2 * (i + 1))
+
+
 def _encode(ff, shot, W, H, out, idx):
     d = max(shot.dur, 1.0 / FPS)
     frames = max(1, round(shot.end * FPS) - round(shot.start * FPS))
@@ -265,8 +279,17 @@ def _encode(ff, shot, W, H, out, idx):
         cur = f"v{k}"
     chain += f";[{cur}]format=yuv420p[out]"
     args += ["-filter_complex", chain, "-map", "[out]", "-frames:v", str(frames), "-r", str(FPS),
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an", str(out)]
-    subprocess.run(args, check=True)
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an"]
+    key = hashlib.sha1(json.dumps([str(a) for a in args[1:]] +
+                                  [os.path.getmtime(a) for a in args if isinstance(a, str) and os.path.isfile(a)]
+                                  ).encode()).hexdigest()[:16]
+    cached = out.parent / "cache" / f"{key}.mp4"
+    if not cached.exists():
+        cached.parent.mkdir(exist_ok=True)
+        tmp = cached.with_suffix(".part.mp4")
+        run(args + [str(tmp)])
+        os.replace(tmp, cached)
+    shutil.copyfile(cached, out)
 
 
 def assemble(shots, W, H, narration, out_mp4, work, music=None, log=print, tail_pad=0.0):
@@ -281,7 +304,10 @@ def assemble(shots, W, H, narration, out_mp4, work, music=None, log=print, tail_
         _encode(ff, shots[i], W, H, paths[i], i)
         done[0] += 1
         print(f"\r  video {done[0]}/{len(shots)} shots", end="", flush=True)
-    with ThreadPoolExecutor(max_workers=max(1, (os.cpu_count() or 2) - 1)) as ex:
+    workers = max(1, (os.cpu_count() or 2) - 1)
+    if os.name == "nt":  # fewer parallel ffmpeg launches = fewer antivirus hiccups
+        workers = max(1, min(workers, 4))
+    with ThreadPoolExecutor(max_workers=workers) as ex:
         list(ex.map(job, range(len(shots))))
     print()
     lst = work / "list.txt"
@@ -295,7 +321,7 @@ def assemble(shots, W, H, narration, out_mp4, work, music=None, log=print, tail_
         af = "[1:a]loudnorm=I=-14:TP=-1.5:LRA=11,apad[a]"
     args += ["-filter_complex", af, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
              "-ar", "48000", "-shortest", "-movflags", "+faststart", str(out_mp4)]
-    subprocess.run(args, check=True)
+    run(args)
     log(f"  ✓ {out_mp4.name}")
 
 
