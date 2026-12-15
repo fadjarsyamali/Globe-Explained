@@ -73,6 +73,94 @@ def fetch(queries, orientation="landscape", per_query=2, log=print):
     return paths
 
 
+IMG = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+def pixabay_key():
+    k = os.environ.get("PIXABAY_API_KEY", "").strip()
+    f = ROOT / "pixabay_key.txt"
+    if not k and f.exists():
+        k = f.read_text(encoding="utf-8").strip()
+    return k or None
+
+
+def local_photos(ep_id, orientation):
+    """Photos you put in yourself: photos/LF-01/ (landscape) and photos/LF-01/shorts/ (portrait),
+    used in file-name order. Shorts fall back to the landscape photos (centre-cropped)."""
+    base = ROOT / "photos" / ep_id
+    for d in ([base / "shorts", base] if orientation == "portrait" else [base]):
+        files = sorted(f for f in d.glob("*") if f.suffix.lower() in IMG) if d.exists() else []
+        if files:
+            return files
+    return []
+
+
+def photo_source(ep_id):
+    """Which photo source will be used, in order of preference."""
+    if local_photos(ep_id, "landscape"):
+        return "local"
+    if api_key():
+        return "pexels"
+    if pixabay_key():
+        return "pixabay"
+    return None
+
+
+def photos_for(ep_id, queries, orientation, per_query, log=print):
+    src = photo_source(ep_id)
+    if src == "local":
+        return local_photos(ep_id, orientation)
+    if src == "pexels":
+        return fetch_photos(queries, orientation, per_query, log)
+    if src == "pixabay":
+        return fetch_pixabay(queries, orientation, per_query, log)
+    return []
+
+
+def _round_robin(per, n):
+    out = []  # keeps photos roughly in script order without repeating a query back to back
+    for i in range(n):
+        out += [lst[i] for lst in per if i < len(lst)]
+    return out
+
+
+def fetch_pixabay(queries, orientation="landscape", per_query=4, log=print):
+    """Stock photos from Pixabay (Content License: free for commercial use). Cached."""
+    key = pixabay_key()
+    if not key or not queries:
+        return []
+    per = []
+    for q in queries:
+        folder = CACHE / "pixabay" / orientation / re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")
+        have = sorted(folder.glob("*.jpg"))
+        if len(have) < per_query:
+            try:
+                data = _get("https://pixabay.com/api/?" + urllib.parse.urlencode(
+                    {"key": key, "q": q[:100], "image_type": "photo", "safesearch": "true",
+                     "orientation": "horizontal" if orientation == "landscape" else "vertical",
+                     "per_page": max(3, per_query + 4), "order": "popular"}), key)
+            except Exception as e:
+                log(f"  ! photo search failed for '{q}': {e}")
+                data = {}
+            folder.mkdir(parents=True, exist_ok=True)
+            for h in data.get("hits", []):
+                if len(have) >= per_query:
+                    break
+                dest = folder / f"{h['id']}.jpg"
+                if not dest.exists():
+                    try:
+                        log(f"  ↓ photo: {q} ({h['id']})")
+                        req = urllib.request.Request(h["largeImageURL"], headers={"User-Agent": "red-ticker-editor/1.0"})
+                        with urllib.request.urlopen(req, timeout=60) as r:
+                            dest.write_bytes(r.read())
+                    except Exception as e:
+                        log(f"  ! download failed: {e}")
+                        continue
+                have.append(dest)
+        per.append(have[:per_query])
+    return _round_robin(per, per_query)
+
+
 def fetch_photos(queries, orientation="landscape", per_query=4, log=print):
     """Stock photos from Pexels, in script order (round-robin over the queries). Cached."""
     key = api_key()
@@ -104,7 +192,4 @@ def fetch_photos(queries, orientation="landscape", per_query=4, log=print):
                         continue
                 have.append(dest)
         per.append(have[:per_query])
-    out = []  # round-robin keeps photos roughly in script order without repeating a query back to back
-    for i in range(per_query):
-        out += [lst[i] for lst in per if i < len(lst)]
-    return out
+    return _round_robin(per, per_query)

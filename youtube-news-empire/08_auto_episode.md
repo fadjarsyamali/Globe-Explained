@@ -20,10 +20,13 @@ pip install -r requirements.txt
 `requirements.txt` installs Kokoro (the voice), soundfile, and `imageio-ffmpeg` (a bundled ffmpeg, so there's nothing else to install).
 
 ### Stock photos (strongly recommended)
-1. Create a free account at pexels.com and open **pexels.com/api**. Request a key (free, instant).
-2. Save the key as one line in `youtube-news-empire\pexels_key.txt`. It's git-ignored and never uploaded.
+The long-form video is built on **full-screen stock photos** that slowly zoom in and out, with the series tag fixed in the corner, cards on top and small subtitles at the bottom centre. The tool uses the first source it finds:
 
-The long-form video is built on **full-screen stock photos** that slowly zoom in and out (alternating per photo), with the series tag fixed in the corner, cards on top and small subtitles at the bottom centre. Search terms come from `broll/LF-0X.json`. Photos are downloaded once into `broll_cache/` and reused. Pexels photos are free for commercial use, and the description credits Pexels automatically. Without a key, branded dark backgrounds are used instead.
+1. **Your own folder:** `photos\LF-01\` (any `.jpg/.png/.webp`, used in file-name order: `001.jpg`, `002.jpg`…). Optional `photos\LF-01\shorts\` for vertical photos; otherwise the Shorts centre-crop the same photos. No account needed. Download by hand from pexels.com, unsplash.com or pixabay.com (all free for commercial use). One photo per ~6 seconds is ideal (~80 for a 9-minute video); with fewer, they repeat.
+2. **Pexels API:** key in `pexels_key.txt` (new keys are sometimes paused).
+3. **Pixabay API:** free key at pixabay.com/api/docs (sign in, the key is shown on that page). Save it in `pixabay_key.txt`. Search terms come from `broll/LF-0X.json`.
+
+Downloads are cached in `broll_cache/` and reused. The description credits Pexels/Pixabay automatically. With none of these, branded dark backgrounds are used.
 
 ### Optional: background music
 Put one or more `.mp3`/`.wav` files in `youtube-news-empire\music\`, taken only from the **YouTube Audio Library** (Studio → Audio Library, "No attribution required" filter). The tool mixes the first file at low volume under the voice. If the folder is empty, there's no music.

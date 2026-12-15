@@ -74,7 +74,7 @@ def main():
     ap.add_argument("--only", choices=["long", "shorts"], help="build only the long-form video or only the Shorts")
     ap.add_argument("--final", action="store_true",
                     help="publish version: hide VERIFY stamps, drop _DRAFT, strip [URL] placeholders (you skip fact-checking)")
-    ap.add_argument("--no-broll", action="store_true", help="don't use Pexels B-roll even if a key is set")
+    ap.add_argument("--no-broll", action="store_true", help="don't use stock photos even if available")
     a = ap.parse_args()
     t0 = time.time()
 
@@ -115,10 +115,12 @@ def main():
 
     q_file = ROOT / "broll" / f"{ep_id}.json"
     queries = json.loads(q_file.read_text(encoding="utf-8")) if q_file.exists() else {}
-    use_broll = not a.no_broll and broll.api_key()
-    print("3/6 Stock photos " + ("(Pexels)" if use_broll else "(no Pexels key: using branded backgrounds)"))
-    clips_h = broll.fetch_photos(queries.get("landscape", []), "landscape", 4) if use_broll else []
-    clips_v = broll.fetch_photos(queries.get("portrait", []), "portrait", 3) if use_broll else []
+    src = None if a.no_broll else broll.photo_source(ep_id)
+    label = {"local": f"(your photos in photos/{ep_id}/)", "pexels": "(Pexels)", "pixabay": "(Pixabay)",
+             None: "(none found: add photos to photos/" + ep_id + "/ or a pixabay_key.txt; using branded backgrounds)"}
+    print("3/6 Stock photos " + label[src])
+    clips_h = broll.photos_for(ep_id, queries.get("landscape", []), "landscape", 4) if src else []
+    clips_v = broll.photos_for(ep_id, queries.get("portrait", []), "portrait", 3) if src else []
 
     assets = video.Assets(slug)
     results = []
@@ -134,8 +136,8 @@ def main():
         video.srt(man, out / f"{ep_id}.srt")
         results.append((mp4, man["duration"] + 15.0))
         desc = description(ep, man)
-        if clips_h:
-            desc += "\n\n📷 Stock photos: Pexels (pexels.com)"
+        if src in ("pexels", "pixabay"):
+            desc += "\n\n📷 Stock photos: " + {"pexels": "Pexels (pexels.com)", "pixabay": "Pixabay (pixabay.com)"}[src]
         if a.final:
             desc = "\n".join(re.sub(r":\s*\[URL\]\s*$", "", ln) for ln in desc.splitlines()
                              if not re.match(r"^- \[[^\]]*\]", ln) and "[playlist]" not in ln)
