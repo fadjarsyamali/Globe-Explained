@@ -67,6 +67,9 @@ def description(ep, man):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    if "--check-photos" in sys.argv:
+        broll.check()
+        return
     ap.add_argument("episode", help="episode ID, e.g. LF-01")
     ap.add_argument("--voice", default=DEFAULT_VOICE)
     ap.add_argument("--speed", type=float, default=1.05)

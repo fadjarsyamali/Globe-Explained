@@ -26,6 +26,7 @@ The long-form video is built on **full-screen stock photos** that slowly zoom in
 2. **Pexels API:** key in `pexels_key.txt` (new keys are sometimes paused).
 3. **Pixabay API:** free key at pixabay.com/api/docs (sign in, the key is shown on that page). Save it in `pixabay_key.txt`. Search terms come from `broll/LF-0X.json`.
 
+Test your setup in seconds with `python make_episode.py --check-photos` (one live search and one download).
 Downloads are cached in `broll_cache/` and reused. The description credits Pexels/Pixabay automatically. With none of these, branded dark backgrounds are used.
 
 ### Optional: background music

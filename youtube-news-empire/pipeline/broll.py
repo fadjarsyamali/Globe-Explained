@@ -7,6 +7,7 @@ graphics instead, and the video is still complete.
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -124,6 +125,25 @@ def _round_robin(per, n):
     return out
 
 
+def _download(url, dest, log, tries=3):
+    """Paced download with a polite retry (image CDNs throttle rapid bursts)."""
+    import time
+    for i in range(tries):
+        time.sleep(0.5 if i == 0 else 4 * i)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "red-ticker-editor/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read()
+            tmp = dest.with_suffix(".part")
+            tmp.write_bytes(data)
+            os.replace(tmp, dest)
+            return True
+        except Exception as e:
+            if i == tries - 1:
+                log(f"  ! download failed: {e}")
+    return False
+
+
 def fetch_pixabay(queries, orientation="landscape", per_query=4, log=print):
     """Stock photos from Pixabay (Content License: free for commercial use). Cached."""
     key = pixabay_key()
@@ -139,6 +159,12 @@ def fetch_pixabay(queries, orientation="landscape", per_query=4, log=print):
                     {"key": key, "q": q[:100], "image_type": "photo", "safesearch": "true",
                      "orientation": "horizontal" if orientation == "landscape" else "vertical",
                      "per_page": max(3, per_query + 4), "order": "popular"}), key)
+            except urllib.error.HTTPError as e:
+                if e.code in (400, 401, 403):
+                    log(f"  ! Pixabay refused the key (HTTP {e.code}). Check pixabay_key.txt: one line, the key only.")
+                    break
+                log(f"  ! photo search failed for '{q}': {e}")
+                data = {}
             except Exception as e:
                 log(f"  ! photo search failed for '{q}': {e}")
                 data = {}
@@ -148,13 +174,8 @@ def fetch_pixabay(queries, orientation="landscape", per_query=4, log=print):
                     break
                 dest = folder / f"{h['id']}.jpg"
                 if not dest.exists():
-                    try:
-                        log(f"  ↓ photo: {q} ({h['id']})")
-                        req = urllib.request.Request(h["largeImageURL"], headers={"User-Agent": "red-ticker-editor/1.0"})
-                        with urllib.request.urlopen(req, timeout=60) as r:
-                            dest.write_bytes(r.read())
-                    except Exception as e:
-                        log(f"  ! download failed: {e}")
+                    log(f"  ↓ photo: {q} ({h['id']})")
+                    if not _download(h["largeImageURL"], dest, log):
                         continue
                 have.append(dest)
         per.append(have[:per_query])
@@ -193,3 +214,30 @@ def fetch_photos(queries, orientation="landscape", per_query=4, log=print):
                 have.append(dest)
         per.append(have[:per_query])
     return _round_robin(per, per_query)
+
+
+def check(log=print):
+    """python make_episode.py --check-photos : one live search + one download per configured source."""
+    ok = False
+    lp = sorted((ROOT / "photos").glob("*/*")) if (ROOT / "photos").exists() else []
+    log(f"photos/ folder: {len([f for f in lp if f.suffix.lower() in IMG])} image(s)")
+    log("Pexels key:  " + ("found" if api_key() else "not set"))
+    k = pixabay_key()
+    log("Pixabay key: " + (f"found ({len(k)} characters)" if k else "not set (pixabay_key.txt)"))
+    if k:
+        try:
+            data = _get("https://pixabay.com/api/?" + urllib.parse.urlencode(
+                {"key": k, "q": "stock market", "image_type": "photo", "per_page": 3}), k)
+            hits = data.get("hits", [])
+            log(f"  search 'stock market': {data.get('totalHits', 0)} results")
+            if hits:
+                req = urllib.request.Request(hits[0]["largeImageURL"], headers={"User-Agent": "red-ticker-editor/1.0"})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    n = len(r.read())
+                log(f"  download test: OK ({n // 1024} KB)")
+                ok = True
+        except urllib.error.HTTPError as e:
+            log(f"  ✗ Pixabay said HTTP {e.code}: {e.read()[:120].decode(errors='replace')}")
+        except Exception as e:
+            log(f"  ✗ {type(e).__name__}: {e}")
+    log("✅ Photos will work." if ok or lp else "✗ No working photo source yet.")
