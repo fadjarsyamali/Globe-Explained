@@ -24,8 +24,13 @@ def api_key():
     return k or None
 
 
-def _get(url, key):
-    req = urllib.request.Request(url, headers={"Authorization": key, "User-Agent": "red-ticker-editor/1.0"})
+def _get(url, key=None):
+    """GET JSON. Pexels takes the key in an Authorization header; Pixabay takes it in the URL
+    only and refuses requests that also carry an Authorization header (HTTP 401)."""
+    headers = {"User-Agent": "red-ticker-editor/1.0", "Accept": "application/json"}
+    if key:
+        headers["Authorization"] = key
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read())
 
@@ -81,7 +86,10 @@ def pixabay_key():
     k = os.environ.get("PIXABAY_API_KEY", "").strip()
     f = ROOT / "pixabay_key.txt"
     if not k and f.exists():
-        k = f.read_text(encoding="utf-8").strip()
+        k = f.read_text(encoding="utf-8-sig").strip()
+    k = k.strip().strip('"').strip("'").replace(" ", "")
+    if k.lower().startswith("key="):
+        k = k[4:]
     return k or None
 
 
@@ -158,7 +166,7 @@ def fetch_pixabay(queries, orientation="landscape", per_query=4, log=print):
                 data = _get("https://pixabay.com/api/?" + urllib.parse.urlencode(
                     {"key": key, "q": q[:100], "image_type": "photo", "safesearch": "true",
                      "orientation": "horizontal" if orientation == "landscape" else "vertical",
-                     "per_page": max(3, per_query + 4), "order": "popular"}), key)
+                     "per_page": max(3, per_query + 4), "order": "popular"}))
             except urllib.error.HTTPError as e:
                 if e.code in (400, 401, 403):
                     log(f"  ! Pixabay refused the key (HTTP {e.code}). Check pixabay_key.txt: one line, the key only.")
@@ -227,7 +235,7 @@ def check(log=print):
     if k:
         try:
             data = _get("https://pixabay.com/api/?" + urllib.parse.urlencode(
-                {"key": k, "q": "stock market", "image_type": "photo", "per_page": 3}), k)
+                {"key": k, "q": "stock market", "image_type": "photo", "per_page": 3}))
             hits = data.get("hits", [])
             log(f"  search 'stock market': {data.get('totalHits', 0)} results")
             if hits:
