@@ -35,6 +35,22 @@ async function renderItem(page, item) {
   const out = path.join(OUT, item.out);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   await page.screenshot({ path: out, omitBackground: !!t.transparent, clip: { x: 0, y: 0, width: t.w, height: t.h } });
+  // [data-measure]: save the box and the right edge of every character (used for the typing effect).
+  const m = await page.evaluate(() => {
+    const el = document.querySelector('[data-measure]');
+    if (!el) return null;
+    const box = el.getBoundingClientRect(), edges = [], range = document.createRange();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      for (let i = 0; i < n.length; i++) {
+        range.setStart(n, i); range.setEnd(n, i + 1);
+        const r = range.getBoundingClientRect();
+        if (r.width > 0) edges.push(Math.round(r.right));
+      }
+    }
+    return { left: Math.round(box.left), right: Math.round(box.right), top: Math.round(box.top), bottom: Math.round(box.bottom), edges };
+  });
+  if (m) fs.writeFileSync(out.replace(/\.png$/, '.json'), JSON.stringify(m));
   return { out, w: t.w, h: t.h, transparent: !!t.transparent };
 }
 

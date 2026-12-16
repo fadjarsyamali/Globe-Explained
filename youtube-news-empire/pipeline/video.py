@@ -81,7 +81,7 @@ class Assets:
 
     def point(self, text, i, n):
         t = re.sub(r"([$€£]?\d[\d,.]*\s*(?:%|billion|million|[MBK]\b)?\+?)", r"*\1*", text)
-        return self._add("point", {"text": t, "i": i, "n": n}, "pt")
+        return self._add("point", {"text": t, "i": i, "n": n, "v": 2}, "pt")
 
     def bg(self, glow):
         return self._add("bg", {"glow": glow}, "bg")
@@ -143,6 +143,11 @@ def subtitle_chunks(sents, max_chars=84):
 
 
 WORD = re.compile(r"[a-z0-9]{3,}")
+
+
+def type_step(nchars):
+    """Seconds per character for the typing effect (whole line typed in at most ~1.1 s)."""
+    return min(0.045, 1.1 / max(1, nchars))
 STOP = {"the", "and", "that", "this", "for", "you", "your", "are", "was", "with", "not", "but", "its", "it's"}
 
 
@@ -211,13 +216,13 @@ def plan_long(man, gdir, tmap, assets, photos, kicker, end_screen):
         # points: appear one by one when spoken (never under a card), all leave together at paragraph end
         pts = p["cues"].get("p", [])[:5]
         if pts:
-            starts, prev = align_points(pts, p["sentences"], sents), -1.0
+            starts, free = align_points(pts, p["sentences"], sents), -1.0
             for j, (pt, st) in enumerate(zip(pts, starts)):
-                st = max(st, t + 0.15, prev + 0.55)
+                st = max(st, t + 0.15, free)
                 if b - st < 0.8:
                     break
                 point_events.append((assets.point(pt, j, len(pts)), st, b))
-                prev = st
+                free = st + type_step(len(pt)) * len(pt) + 0.15  # next line waits until this one is typed
         # the rest of the paragraph: a new photo every ~3.5-5 s, cut on sentence ends
         ends = [sents[k]["end"] for k in p["sentences"]]
         cur = t
@@ -240,7 +245,7 @@ def plan_long(man, gdir, tmap, assets, photos, kicker, end_screen):
             a, b = max(s0, sh.start), min(s1, sh.end)
             if b - a > 0.04:
                 sh.overlays.append((png, a - sh.start, b - sh.start,
-                                    {"in": s0 >= sh.start - 1e-6, "out": s1 <= sh.end + 1e-6}))
+                                    {"in": s0 >= sh.start - 1e-6, "out": s1 <= sh.end + 1e-6, "type": True}))
     for k in range(1, len(shots)):
         if shots[k].bg[0] == "photo" and shots[k - 1].bg[0] == "photo":
             shots[k].prev = shots[k - 1].bg[1]
@@ -335,11 +340,35 @@ def _encode(ff, shot, W, H, out, idx):
         n = first + k
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(png)]
         x = "0"
-        if opt is not None:  # point bullet: dissolve + short slide in, dissolve out at paragraph end
+        meas = Path(png).with_suffix(".json")
+        if opt is not None and opt.get("type") and opt["in"] and meas.exists():
+            # typing: a mask reveals the line character by character (edges measured in the browser)
+            m = json.loads(meas.read_text(encoding="utf-8"))
+            xs = m["edges"] + [m["right"]]
+            step = type_step(len(xs))
+            X, XC = str(xs[-1]), str(xs[-2] if len(xs) > 1 else xs[-1])  # mask ends at the box edge, cursor at the last letter
+            for j in range(len(xs) - 2, -1, -1):
+                X = f"if(lt(t,{a + (j + 1) * step:.3f}),{xs[j]},{X})"
+                if j < len(xs) - 2:
+                    XC = f"if(lt(t,{a + (j + 1) * step:.3f}),{xs[j]},{XC})"
+            dd = f"{d + 1:.3f}"
+            fo = f",fade=out:st={max(a, b - 0.3):.3f}:d=0.3:alpha=1" if opt["out"] else ""
+            chain += (f";[{n}:v]format=rgba,split=2[c{n}][q{n}];[q{n}]alphaextract[al{n}]"
+                      f";color=c=black:s={W}x{H}:r={FPS}:d={dd}[mb{n}];color=c=white:s={W}x{H}:r={FPS}:d={dd}[mw{n}]"
+                      f";[mb{n}][mw{n}]overlay=x='{X}-{W}':y=0:eval=frame,format=rgb24,extractplanes=r[mr{n}]"
+                      f";[al{n}][mr{n}]blend=all_mode=multiply[ak{n}];[c{n}][ak{n}]alphamerge{fo}[o{n}]"
+                      f";[{cur}][o{n}]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{n}]")
+            cur = f"v{n}"
+            ch = m["bottom"] - m["top"] - 24
+            cend = a + len(xs) * step + 0.35
+            chain += (f";color=c=white:s=6x{ch}:r={FPS}:d={dd}[cu{n}]"
+                      f";[{cur}][cu{n}]overlay=x='{XC}+4':y={m['top'] + 12}:eval=frame:enable='between(t,{a:.3f},{cend:.3f})'[w{n}]")
+            cur = f"w{n}"
+            continue
+        if opt is not None:  # point already on screen from the previous shot: just keep it, dissolve out at the end
             fx = "format=rgba"
             if opt["in"]:
                 fx += f",fade=in:st={a:.3f}:d=0.35:alpha=1"
-                x = f"'-46*pow(1-min(1,max(0,(t-{a:.3f})/0.35)),2)'"
             if opt["out"]:
                 fx += f",fade=out:st={max(a, b - 0.3):.3f}:d=0.3:alpha=1"
         elif b - a < 1.5 or Path(png).name.split("_")[0] in ("frame", "sub", "cap"):

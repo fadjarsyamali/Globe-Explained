@@ -45,7 +45,7 @@ python make_episode.py LF-01
 | 1. Graphics | Renders every card in `graphics/jobs/lf-01.json` | ~1 min |
 | 2. Voice | Kokoro reads the script sentence by sentence (cached, so re-runs are instant) | ~3–5 min |
 | 3. Stock photos | Downloads photos for the terms in `broll/LF-01.json` (only with a Pexels key) | ~1 min |
-| 4. Long-form | Full-screen photos with slow zoom and dissolves, each card at the exact moment it's spoken, bullet points (`[P: …]` in the script) that animate in as they're said, 15 s end screen | ~10–15 min |
+| 4. Long-form | Full-screen photos with slow zoom and dissolves, each card at the exact moment it's spoken, key points (`[P: …]` in the script), centred and typed in letter by letter as they're said, 15 s end screen | ~10–15 min |
 | 5. Shorts | 1080×1920, hook frame, word-by-word captions, A/B vote frame | ~1 min each |
 | 6. Upload kit | Description with real chapter times, `.srt`, thumbnails, `UPLOAD_NOTES.md` | instant |
 
