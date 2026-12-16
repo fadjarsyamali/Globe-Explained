@@ -63,7 +63,7 @@ UPLOAD_NOTES.md      ← title, mid-roll times, pinned comments, checklist
 ### Options
 ```bat
 python make_episode.py LF-01 --voice bm_george        :: different narrator
-python make_episode.py LF-01 --speed 1.2              :: slower read (default 1.5 = fast pace; 1.0 = natural)
+python make_episode.py LF-01 --speed 1.5              :: faster read (default 1.2; 1.5 = very fast, ~6 min; 1.0 = natural)
 python make_episode.py LF-01 --only shorts            :: only the Shorts
 python make_episode.py LF-01 --no-broll               :: skip Pexels even with a key
 python make_episode.py LF-01 --final                  :: publish version: no VERIFY stamps, no _DRAFT, no [URL] placeholders

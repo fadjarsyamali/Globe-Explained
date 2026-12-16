@@ -177,6 +177,8 @@ Now, fairness check, because I promised receipts on both sides. There **is** an 
 
 So the state *does* take a cut. But the very wealthy have planning tools, like certain kinds of trusts, that experts say can significantly reduce that bill. And the estate tax doesn't bring back the income tax on those gains. [P: Trusts can cut the bill | Income tax still never paid]
 
+If you're watching from the UK, part of this will sound familiar. There's no capital gains tax when you die in Britain either, and whoever inherits your assets gets them at their value on the day you die. The big difference is inheritance tax: forty percent on most estates above a much lower threshold of three hundred and twenty-five thousand pounds, with some extra allowance for passing a home to your children. So in Britain, step three isn't quite the free pass it can be in America. But step two works there too: a loan still isn't income. [P: UK: no capital gains tax at death | Heirs inherit at today's value | Inheritance tax: 40% above £325K | A loan still isn't income]
+
 **[V: Yellow "WHAT IF…" card, glitch transition.]**
 
 Okay. Theory time. This part is my opinion, not a fact. [P: OPINION, not fact]
