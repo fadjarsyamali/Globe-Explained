@@ -36,7 +36,7 @@ PAUSE_SHORT_LINE = 0.12  # between lines of a Short (Shorts are fast)
 
 # ---------------------------------------------------------------- text extraction
 
-TAG = re.compile(r"\*\*\[.*?\]\*\*|\[(?:VERIFY|S:|G:|T:|V:)[^\]]*\]")
+TAG = re.compile(r"\*\*\[.*?\]\*\*|\[(?:VERIFY|S:|G:|T:|V:|P:)[^\]]*\]")
 
 
 def clean(line, pron):

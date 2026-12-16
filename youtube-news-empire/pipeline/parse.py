@@ -19,7 +19,9 @@ PNG = re.compile(r"[\w.-]+\.png")
 
 def _cue_from(raw):
     """Pull [G:]/[V:]/[T:]/mid-roll info out of a raw script line."""
-    cue = {"g": [], "v": [], "t": [], "midroll": "MID-ROLL" in raw}
+    cue = {"g": [], "v": [], "t": [], "p": [], "midroll": "MID-ROLL" in raw}
+    for m in re.finditer(r"\[P:\s*([^\]]+)\]", raw):
+        cue["p"] += [x.strip() for x in m.group(1).split(" | ") if x.strip()]
     for m in re.finditer(r"\[G:\s*([^\]]+)\]", raw):
         cue["g"] += PNG.findall(m.group(1))
     for m in re.finditer(r"\[V:\s*([^\]]+)\]", raw):
@@ -28,7 +30,7 @@ def _cue_from(raw):
         q = re.search(r"[\"“]([^\"”]{2,80})[\"”]", m.group(1))
         if q:
             cue["t"].append(q.group(1))
-    return cue if (cue["g"] or cue["v"] or cue["t"] or cue["midroll"]) else None
+    return cue if (cue["g"] or cue["v"] or cue["t"] or cue["p"] or cue["midroll"]) else None
 
 
 def split_sentences(text):
@@ -56,7 +58,7 @@ def parse_script(path, pron):
     ep["pinned"] = m.group(1).strip().strip('"') if m else ""
 
     in_script, seg, short = False, None, None
-    for raw in lines:
+    for ln_no, raw in enumerate(lines):
         s = raw.strip()
         if s.startswith("## 1. Script"):
             in_script = True
@@ -87,7 +89,7 @@ def parse_script(path, pron):
                 sents, shown = split_sentences(text), split_sentences(display(s))
                 if len(shown) != len(sents):
                     shown = sents
-                seg["items"].append({"kind": "para", "text": text, "sentences": sents, "display": shown})
+                seg["items"].append({"kind": "para", "text": text, "sentences": sents, "display": shown, "line": ln_no})
         elif short:
             if s.startswith("**Title:**"):
                 short["yt_title"] = s.replace("**Title:**", "").strip()

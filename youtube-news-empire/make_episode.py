@@ -72,8 +72,8 @@ def main():
         return
     ap.add_argument("episode", help="episode ID, e.g. LF-01")
     ap.add_argument("--voice", default=DEFAULT_VOICE)
-    ap.add_argument("--speed", type=float, default=1.05)
-    ap.add_argument("--shorts-speed", type=float, default=1.12)
+    ap.add_argument("--speed", type=float, default=1.5, help="narration speed for the long-form (1.0 = natural)")
+    ap.add_argument("--shorts-speed", type=float, default=1.5)
     ap.add_argument("--only", choices=["long", "shorts"], help="build only the long-form video or only the Shorts")
     ap.add_argument("--final", action="store_true",
                     help="publish version: hide VERIFY stamps, drop _DRAFT, strip [URL] placeholders (you skip fact-checking)")

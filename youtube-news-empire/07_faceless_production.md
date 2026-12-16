@@ -1,7 +1,7 @@
 # 07 — Faceless Production Playbook
 
 > **Red Ticker is 100% faceless.** No camera, no host, no face in the videos or thumbnails. What's on screen is **graphics + B-roll + documents + maps + text**, carried by **one consistent narrator voice**.
-> This file replaces every "host on camera" idea in the earlier docs. The scripts already contain the cues: `[G: …]` = a rendered graphic from `graphics/out/`, `[V: …]` = B-roll or an animation you source, `[S: …]` = a source tag, `[T: …]` = an on-screen text pop.
+> This file replaces every "host on camera" idea in the earlier docs. The scripts already contain the cues: `[G: …]` = a rendered graphic from `graphics/out/`, `[V: …]` = B-roll or an animation you source, `[S: …]` = a source tag, `[T: …]` = an on-screen text pop, `[P: point | point]` = short on-screen bullet points for that paragraph (2–6 words each, max 5; they animate in as they're spoken).
 >
 > ⚡ **Shortcut:** `python make_episode.py LF-01` does this whole playbook automatically (voice, B-roll, edit, Shorts, subtitles, description). See `08_auto_episode.md`. The manual steps below are for when you want to polish by hand.
 

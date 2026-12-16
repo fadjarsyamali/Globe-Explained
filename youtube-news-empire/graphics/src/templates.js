@@ -456,6 +456,7 @@ templates['photo-frame'] = (p) => ({
   html: `<div class="abs" style="inset:0;background:rgba(0,0,0,.28)"></div>
 <div class="abs" style="left:0;right:0;top:0;height:260px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent)"></div>
 <div class="abs" style="left:0;right:0;bottom:0;height:300px;background:linear-gradient(0deg,rgba(0,0,0,.70),transparent)"></div>
+<div class="abs" style="left:0;top:0;bottom:0;width:1200px;background:linear-gradient(90deg,rgba(0,0,0,.55),transparent)"></div>
 <div class="abs" style="left:70px;top:56px;display:flex;align-items:center;gap:18px">${mark(56)}<span class="mono" style="font-size:24px;color:#e8eaed;letter-spacing:.14em;text-shadow:0 2px 8px #000">${esc((p.kicker || '').toUpperCase())}</span></div>
 <div class="abs" style="left:0;right:0;bottom:0;height:10px;background:var(--red)"></div>`,
 });
@@ -465,5 +466,16 @@ templates.subtitle = (p) => ({
   w: 1920, h: 1080, transparent: true, css: '',
   html: `<div class="abs" style="left:260px;right:260px;bottom:64px;text-align:center"><span style="font:600 40px/1.45 Inter;color:#fff;background:rgba(10,10,10,.72);padding:4px 16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:4px">${esc(p.text || '')}</span></div>`,
 });
+
+// One bullet of an on-screen point list (the editor animates each one in). props: {text, i, n}
+templates.point = (p) => {
+  const n = p.n || 1, i = p.i || 0, rowH = 132, top = Math.round(560 - (n * rowH) / 2 + i * rowH);
+  return {
+    w: 1920, h: 1080, transparent: true, css: '',
+    html: `<div class="abs" style="left:110px;top:${top}px;height:${rowH - 18}px;display:flex;align-items:center;gap:26px">
+<div style="width:22px;height:22px;background:var(--red);flex:none;box-shadow:0 0 18px rgba(225,6,0,.6)"></div>
+<div data-fit-w="1560" style="font:800 70px/1.1 Inter;color:#fff;white-space:nowrap;text-shadow:0 3px 14px rgba(0,0,0,.85);background:rgba(10,10,10,.58);padding:8px 24px 12px">${rich(p.text || '', 'yellow')}</div></div>`,
+  };
+};
 
 module.exports = templates;

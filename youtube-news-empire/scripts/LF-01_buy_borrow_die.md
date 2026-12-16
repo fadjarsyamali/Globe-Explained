@@ -41,15 +41,15 @@ Legend: **[V: …]** = visual · **[T: …]** = on-screen text · **[S: …]** =
 
 **[V: Black screen. A single line of white text types on: "Taxable income: $0". Sound: a keyboard click, then a low hit.]**
 
-In 2007, Jeff Bezos, then one of the richest people on the planet, paid zero dollars in federal income tax.
+In 2007, Jeff Bezos, then one of the richest people on the planet, paid zero dollars in federal income tax. [P: 2007: Jeff Bezos | $0 federal income tax]
 
 **[S: ProPublica, "The Secret IRS Files", June 2021] [VERIFY]**
 
-He didn't break any law. Nobody is saying he did.
+He didn't break any law. Nobody is saying he did. [P: Not illegal]
 
 **[V: Fast zoom out from the "$0" to reveal a three-step diagram: BUY → BORROW → DIE.]**
 
-That's what makes it interesting. Because there's a three-step playbook that lets the super-rich live like billionaires while reporting income like… well, like you. And step three is the strangest tax rule I've ever read.
+That's what makes it interesting. Because there's a three-step playbook that lets the super-rich live like billionaires while reporting income like… well, like you. And step three is the strangest tax rule I've ever read. [P: A 3-step playbook | Step 3 is the strangest]
 
 ---
 
@@ -57,31 +57,31 @@ That's what makes it interesting. Because there's a three-step playbook that let
 
 **[V: Logo sting, 1.5 s.]**
 
-Quick context. In 2021, the news organisation ProPublica got hold of years of IRS tax data on the richest people in America.
+Quick context. In 2021, the news organisation ProPublica got hold of years of IRS tax data on the richest people in America. [P: 2021: ProPublica | Leaked IRS tax data]
 
 **[G: 01b-headline-propublica.png] [S: ProPublica, 8 June 2021]**
 
-Their headline number: between 2014 and 2018, the twenty-five richest Americans saw their wealth grow by a combined four hundred and one billion dollars. They paid thirteen point six billion in federal income tax.
+Their headline number: between 2014 and 2018, the twenty-five richest Americans saw their wealth grow by a combined four hundred and one billion dollars. They paid thirteen point six billion in federal income tax. [P: 25 richest Americans, 2014–2018 | Wealth: +$401 billion | Income tax: $13.6 billion]
 
 **[T: Cyan FACT card: "$401 BILLION wealth growth → $13.6 BILLION income tax (2014–2018)"] [VERIFY]**
 
-ProPublica calls that a "true tax rate" of three point four percent.
+ProPublica calls that a "true tax rate" of three point four percent. [P: "True tax rate": 3.4%]
 
 **[V: Typical worker silhouette, payslip graphic.]**
 
-For comparison, a typical American worker pays a much bigger share of their income, once you add income tax and payroll tax together.
+For comparison, a typical American worker pays a much bigger share of their income, once you add income tax and payroll tax together. [P: Typical worker: a far bigger share]
 
 **[T: "3.4%" in red vs. a bigger number in white for the typical worker] [VERIFY: use a current, sourced comparison figure, e.g. Tax Policy Center or CBO average effective rate for middle-income households]**
 
-Now, before anyone in the comments yells at me: that "three point four percent" figure is controversial, and I'll get to why. But the gap is real, and it isn't because of offshore accounts or anything illegal.
+Now, before anyone in the comments yells at me: that "three point four percent" figure is controversial, and I'll get to why. But the gap is real, and it isn't because of offshore accounts or anything illegal. [P: The 3.4% is disputed | No offshore accounts | Nothing illegal]
 
 **[V: Yellow-highlighted text on a book cover / lecture photo.]**
 
-It comes down to a strategy that a tax law professor at the University of Southern California, Edward McCaffery, nicknamed years ago: **"Buy, Borrow, Die."**
+It comes down to a strategy that a tax law professor at the University of Southern California, Edward McCaffery, nicknamed years ago: **"Buy, Borrow, Die."** [P: Prof. Edward McCaffery, USC | "Buy, Borrow, Die"]
 
 **[S: Edward McCaffery, USC Gould School of Law] [VERIFY]**
 
-Three steps. Each one is perfectly legal on its own. Together, they're… something else. Let's go through them.
+Three steps. Each one is perfectly legal on its own. Together, they're… something else. Let's go through them. [P: 3 steps | Each one legal]
 
 ---
 
@@ -89,57 +89,57 @@ Three steps. Each one is perfectly legal on its own. Together, they're… someth
 
 **[V: Big number "1" slams on screen. Red.]**
 
-**Step one: Buy.**
+**Step one: Buy.** [P: Step 1: BUY]
 
-You own things that go up in value. Shares in your company, property, art. And here's the key rule: in the US, **a gain isn't taxed until you sell.**
+You own things that go up in value. Shares in your company, property, art. And here's the key rule: in the US, **a gain isn't taxed until you sell.** [P: Own assets that grow | No tax until you sell]
 
 **[T: Cyan FACT card: "Unrealised gains aren't taxed as income"]**
 
-If your shares go from one billion to ten billion dollars, you are nine billion dollars richer. Your taxable income from that? Zero. Because you didn't sell.
+If your shares go from one billion to ten billion dollars, you are nine billion dollars richer. Your taxable income from that? Zero. Because you didn't sell. [P: $1B → $10B | Taxable income: $0]
 
 **[V: Bar chart: wealth shoots up, "taxable income" bar stays flat at zero.]**
 
-That's true for you too, by the way. If your house goes up in value, you don't pay income tax on that every year. The difference is scale. Most people's wealth is their salary. A founder's wealth is their shares.
+That's true for you too, by the way. If your house goes up in value, you don't pay income tax on that every year. The difference is scale. Most people's wealth is their salary. A founder's wealth is their shares. [P: Same rule for your house | The difference: scale]
 
 **[V: A salary slip for "$1.00" or a small figure. Glitch effect.]**
 
-That's why some famous founders have taken tiny salaries. Salary is income. Income is taxed. Shares growing in the background are not.
+That's why some famous founders have taken tiny salaries. Salary is income. Income is taxed. Shares growing in the background are not. [P: Tiny salaries | Salary is taxed | Share growth is not]
 
 And it gets stranger.
 
 **[V: Big number "2" slams on screen.]**
 
-**Step two: Borrow.**
+**Step two: Borrow.** [P: Step 2: BORROW]
 
-Okay, so you're rich on paper, but you need actual cash. A yacht doesn't take shares. If you sell your shares, you'd trigger a capital gains tax bill.
+Okay, so you're rich on paper, but you need actual cash. A yacht doesn't take shares. If you sell your shares, you'd trigger a capital gains tax bill. [P: Need cash? | Selling = tax bill]
 
-So you don't sell. You **borrow**, using your shares as collateral.
+So you don't sell. You **borrow**, using your shares as collateral. [P: Borrow against your shares]
 
 **[V: Animated graphic: shares going into a bank vault; cash coming out.] [T: "Loans ≠ income"]**
 
-And a loan isn't income. You have to pay it back, so the tax system doesn't treat it as money you earned. No income tax.
+And a loan isn't income. You have to pay it back, so the tax system doesn't treat it as money you earned. No income tax. [P: A loan isn't income | No income tax]
 
 **[S: Company proxy statements regularly disclose executives pledging shares as collateral for loans] [VERIFY: pick one named, current example from an SEC DEF 14A filing and show the page]**
 
-For someone with billions in shares, banks are very happy to lend at low rates, because the collateral is enormous. And if the shares keep growing faster than the interest on the loan, borrowing is basically free money that's never taxed as income.
+For someone with billions in shares, banks are very happy to lend at low rates, because the collateral is enormous. And if the shares keep growing faster than the interest on the loan, borrowing is basically free money that's never taxed as income. [P: Low rates for billionaires | Growth beats interest]
 
 **[V: Worked-example card, mono font, numbers type on one by one.]**
 
-Let's put made-up but realistic numbers on it. Say you own ten billion dollars of shares. You borrow one hundred million against them, which is just one percent of your shares. Say the interest rate is five percent. That's five million a year in interest.
+Let's put made-up but realistic numbers on it. Say you own ten billion dollars of shares. You borrow one hundred million against them, which is just one percent of your shares. Say the interest rate is five percent. That's five million a year in interest. [P: $10B in shares | Borrow $100M (1%) | Interest: ~$5M a year]
 
 **[T: "$10B shares · borrow $100M · interest ~$5M/yr" — illustrative example]**
 
-Now say your shares grow by just seven percent that year. That's seven hundred million dollars richer, on paper, untaxed. You spent five million in interest to unlock a hundred million in cash, while your fortune grew by seven hundred million.
+Now say your shares grow by just seven percent that year. That's seven hundred million dollars richer, on paper, untaxed. You spent five million in interest to unlock a hundred million in cash, while your fortune grew by seven hundred million. [P: Shares +7% = +$700M | Untaxed, on paper]
 
 **[V: Scale graphic: tiny "$5M interest" block next to a huge "$700M growth" block.]**
 
-And in many cases, the interest is paid with… more borrowing.
+And in many cases, the interest is paid with… more borrowing. [P: Interest paid with… more loans]
 
 **[V: Loop animation: shares grow → borrow more → shares grow → borrow more.]**
 
-You can do it again next year. And the year after.
+You can do it again next year. And the year after. [P: Repeat every year]
 
-But wait. Loans have to be paid back eventually. Right? So you'll have to sell the shares at some point and pay the tax.
+But wait. Loans have to be paid back eventually. Right? So you'll have to sell the shares at some point and pay the tax. [P: Loans must be repaid… right?]
 
 This is where the really clever part happens.
 
@@ -151,45 +151,45 @@ This is where the really clever part happens.
 
 **[V: Big number "3". Slower. Low drone.]**
 
-**Step three: Die.**
+**Step three: Die.** [P: Step 3: DIE]
 
 I know. But stay with me, because this is the bit that made me read the rule three times.
 
 **[V: Document zoom: US tax code, Section 1014, yellow highlight.] [S: 26 U.S. Code § 1014] [VERIFY]**
 
-When you die in the US, your assets pass to your heirs with what's called a **"stepped-up basis."**
+When you die in the US, your assets pass to your heirs with what's called a **"stepped-up basis."** [P: "Stepped-up basis"]
 
 **[T: Cyan FACT card: "STEPPED-UP BASIS: the gain is reset to zero at death"]**
 
-In plain English: say you bought shares for one million and they're worth one billion when you die. That's nine hundred and ninety-nine million dollars of gain that was never taxed. When your heirs inherit, the tax system pretends they bought those shares at one billion. The old gain? It just… disappears for income tax purposes.
+In plain English: say you bought shares for one million and they're worth one billion when you die. That's nine hundred and ninety-nine million dollars of gain that was never taxed. When your heirs inherit, the tax system pretends they bought those shares at one billion. The old gain? It just… disappears for income tax purposes. [P: Bought for $1M | Worth $1B at death | $999M gain: never taxed]
 
 **[V: The gain bar on the chart turns grey and dissolves.]**
 
-Your heirs can then sell the shares, pay off your loans, and owe little or no capital gains tax on a lifetime of growth.
+Your heirs can then sell the shares, pay off your loans, and owe little or no capital gains tax on a lifetime of growth. [P: Heirs sell | Loans repaid | Little or no capital gains tax]
 
 **[V: Three-step diagram again: BUY ✓ BORROW ✓ DIE ✓. Red ticker bar swipes across.]**
 
-Buy. Borrow. Die.
+Buy. Borrow. Die. [P: BUY. BORROW. DIE.]
 
-Now, fairness check, because I promised receipts on both sides. There **is** an estate tax in the US: forty percent on estates above an exemption of roughly fifteen million dollars per person.
+Now, fairness check, because I promised receipts on both sides. There **is** an estate tax in the US: forty percent on estates above an exemption of roughly fifteen million dollars per person. [P: Estate tax: 40% | Above ~$15M per person]
 
 **[S: IRS, estate tax exemption for 2026] [VERIFY: confirm current exemption amount]**
 
-So the state *does* take a cut. But the very wealthy have planning tools, like certain kinds of trusts, that experts say can significantly reduce that bill. And the estate tax doesn't bring back the income tax on those gains.
+So the state *does* take a cut. But the very wealthy have planning tools, like certain kinds of trusts, that experts say can significantly reduce that bill. And the estate tax doesn't bring back the income tax on those gains. [P: Trusts can cut the bill | Income tax still never paid]
 
 **[V: Yellow "WHAT IF…" card, glitch transition.]**
 
-Okay. Theory time. This part is my opinion, not a fact.
+Okay. Theory time. This part is my opinion, not a fact. [P: OPINION, not fact]
 
-What if this isn't a loophole at all? What if it's working *exactly* as designed?
+What if this isn't a loophole at all? What if it's working *exactly* as designed? [P: Loophole… or by design?]
 
-**Scenario A:** These rules exist for ordinary reasons. Taxing gains you haven't sold is complicated. And stepped-up basis spares families from digging through decades of receipts. The billionaires are just using the same rules as everyone else, at a bigger scale.
+**Scenario A:** These rules exist for ordinary reasons. Taxing gains you haven't sold is complicated. And stepped-up basis spares families from digging through decades of receipts. The billionaires are just using the same rules as everyone else, at a bigger scale. [P: A: Ordinary reasons | Taxing unsold gains is hard]
 
-**Scenario B:** The rules stay the way they are because the people who benefit most have the most influence over the people who write the rules.
+**Scenario B:** The rules stay the way they are because the people who benefit most have the most influence over the people who write the rules. [P: B: Those who benefit | influence the rule-makers]
 
 **[V: Split screen, cyan A / red B.]**
 
-Honestly? I think it's a bit of both. Which is exactly why it's so hard to change.
+Honestly? I think it's a bit of both. Which is exactly why it's so hard to change. [P: Probably both]
 
 ---
 
@@ -203,37 +203,37 @@ So who's right? Here's my take.
 
 **[V: Red "OUR TAKE" card.]**
 
-But first, let me give the other side its best shot, because it's a good one.
+But first, let me give the other side its best shot, because it's a good one. [P: The other side first]
 
 **[V: Steelman graphic, neutral grey.]**
 
-That "three point four percent" number compares tax paid with *wealth growth*. And wealth growth isn't income under any tax system on earth. Critics of ProPublica's figure, including plenty of economists, say you're comparing apples with rocket ships.
+That "three point four percent" number compares tax paid with *wealth growth*. And wealth growth isn't income under any tax system on earth. Critics of ProPublica's figure, including plenty of economists, say you're comparing apples with rocket ships. [P: Wealth growth ≠ income | Economists dispute the 3.4%]
 
 **[S: Use a named, published critique of the "true tax rate" method] [VERIFY]**
 
-Some of these people also pay enormous amounts of tax when they *do* sell. Elon Musk said he'd pay more than eleven billion dollars in tax for 2021, after selling shares.
+Some of these people also pay enormous amounts of tax when they *do* sell. Elon Musk said he'd pay more than eleven billion dollars in tax for 2021, after selling shares. [P: Musk: $11B+ tax for 2021 | After selling shares]
 
 **[G: 13b-quote-musk.png] [S: Elon Musk, post on X/Twitter, December 2021] [VERIFY]**
 
-And taxing unsold gains every year could mean founders are forced to sell shares in their own companies just to pay a tax bill on money they don't have in cash.
+And taxing unsold gains every year could mean founders are forced to sell shares in their own companies just to pay a tax bill on money they don't have in cash. [P: Forced to sell to pay tax?]
 
 **[V: Back to the dark financial-district B-roll, slow drift. Music builds again.]**
 
 That's fair. All of it.
 
-But here's where I land. The problem isn't that billionaires get rich from shares. The problem is **step two plus step three together.** If you can spend your wealth by borrowing against it, then you are *using* it like income. And if the gain then gets wiped at death, it's never taxed as income at all. Not once.
+But here's where I land. The problem isn't that billionaires get rich from shares. The problem is **step two plus step three together.** If you can spend your wealth by borrowing against it, then you are *using* it like income. And if the gain then gets wiped at death, it's never taxed as income at all. Not once. [P: The problem: step 2 + step 3 | Borrowing = spending like income | Gain wiped at death]
 
 **[T: Red text: "SPEND IT LIKE INCOME. NEVER TAXED LIKE INCOME."]**
 
-Think about what that means for everyone else. If you're a nurse or an electrician, your income is taxed before it even reaches your bank account. There's no "borrow against my future salary and never pay tax on it" option. The money you live on is taxed. The money a billionaire lives on can be borrowed. Same country, two completely different tax systems, depending on whether your wealth comes as a payslip or as shares.
+Think about what that means for everyone else. If you're a nurse or an electrician, your income is taxed before it even reaches your bank account. There's no "borrow against my future salary and never pay tax on it" option. The money you live on is taxed. The money a billionaire lives on can be borrowed. Same country, two completely different tax systems, depending on whether your wealth comes as a payslip or as shares. [P: Nurse: taxed before payday | Billionaire: borrows | Two tax systems]
 
 **[V: Split screen: payslip with "TAX DEDUCTED" stamp / share certificate with "TAX: LATER… OR NEVER".]**
 
-There have been proposals to fix this. In the US, a minimum tax on the very wealthiest households has been proposed more than once, and ideas to end or limit stepped-up basis have come up again and again. None of them have become law.
+There have been proposals to fix this. In the US, a minimum tax on the very wealthiest households has been proposed more than once, and ideas to end or limit stepped-up basis have come up again and again. None of them have become law. [P: Minimum tax proposals | Limits on stepped-up basis | None became law]
 
 **[S: e.g. the proposed "Billionaire Minimum Income Tax" in White House budgets for FY2023–FY2025] [VERIFY]**
 
-Unpopular opinion? I don't blame the billionaires for using the rules. Their accountants would be fired if they didn't. I blame the fact that the rule book still lets a lifetime of gains vanish. If borrowing against your shares counted as selling them, above some very high limit, steps two and three would stop working together. You wouldn't need a wealth tax to fix it.
+Unpopular opinion? I don't blame the billionaires for using the rules. Their accountants would be fired if they didn't. I blame the fact that the rule book still lets a lifetime of gains vanish. If borrowing against your shares counted as selling them, above some very high limit, steps two and three would stop working together. You wouldn't need a wealth tax to fix it. [P: Don't blame the players | Fix the rule book | Big loans = a sale]
 
 **[V: Quick text: "UK viewers: different rules, similar idea — no capital gains tax at death, but inheritance tax applies." ] [S: HMRC, CGT and inheritance tax guidance] [VERIFY]**
 
@@ -245,15 +245,15 @@ Unpopular opinion? I don't blame the billionaires for using the rules. Their acc
 
 So here's the verdict, and it's yours, not mine.
 
-Comment **A** if you think we should close it: if you borrow against your shares, above a very high limit, that counts as selling.
+Comment **A** if you think we should close it: if you borrow against your shares, above a very high limit, that counts as selling. [P: A: Close it]
 
-Comment **B** if you think we should leave it alone: the rich will always find another way, and it would just hurt founders.
+Comment **B** if you think we should leave it alone: the rich will always find another way, and it would just hurt founders. [P: B: Leave it alone]
 
 **[V: Pinned comment graphic.]**
 
-I'll pin the best argument from each side tomorrow, so make it a good one.
+I'll pin the best argument from each side tomorrow, so make it a good one. [P: Best argument gets pinned]
 
-And if you're wondering why CEO pay keeps going up in the same years as the layoffs, that's the next episode of The Billionaire Playbook, and it's right here.
+And if you're wondering why CEO pay keeps going up in the same years as the layoffs, that's the next episode of The Billionaire Playbook, and it's right here. [P: Next: CEO pay vs layoffs]
 
 **[V: End screen. 20 s. Left: LF-03 (or best performer). Right: Subscribe.]**
 

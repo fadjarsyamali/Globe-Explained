@@ -45,7 +45,7 @@ python make_episode.py LF-01
 | 1. Graphics | Renders every card in `graphics/jobs/lf-01.json` | ~1 min |
 | 2. Voice | Kokoro reads the script sentence by sentence (cached, so re-runs are instant) | ~3–5 min |
 | 3. Stock photos | Downloads photos for the terms in `broll/LF-01.json` (only with a Pexels key) | ~1 min |
-| 4. Long-form | Full-screen photos with a slow zoom, each card at the exact moment it's spoken, small subtitles bottom centre, 15 s end screen | ~10–15 min |
+| 4. Long-form | Full-screen photos with slow zoom and dissolves, each card at the exact moment it's spoken, bullet points (`[P: …]` in the script) that animate in as they're said, 15 s end screen | ~10–15 min |
 | 5. Shorts | 1080×1920, hook frame, word-by-word captions, A/B vote frame | ~1 min each |
 | 6. Upload kit | Description with real chapter times, `.srt`, thumbnails, `UPLOAD_NOTES.md` | instant |
 
@@ -63,7 +63,7 @@ UPLOAD_NOTES.md      ← title, mid-roll times, pinned comments, checklist
 ### Options
 ```bat
 python make_episode.py LF-01 --voice bm_george        :: different narrator
-python make_episode.py LF-01 --speed 1.0              :: slower long-form read (default 1.05)
+python make_episode.py LF-01 --speed 1.2              :: slower read (default 1.5 = fast pace; 1.0 = natural)
 python make_episode.py LF-01 --only shorts            :: only the Shorts
 python make_episode.py LF-01 --no-broll               :: skip Pexels even with a key
 python make_episode.py LF-01 --final                  :: publish version: no VERIFY stamps, no _DRAFT, no [URL] placeholders
@@ -74,7 +74,7 @@ Keep **one** voice for the whole channel (default `am_michael`), because consist
 
 ## 3. The weekly loop
 
-1. **Write** the script in `scripts/` using the same format as LF-01/LF-02 (`### [m:ss] SEGMENT` headings, `[G: file.png]` cues, Shorts tables).
+1. **Write** the script in `scripts/` using the same format as LF-01/LF-02 (`### [m:ss] SEGMENT` headings, `[G: file.png]` cues, `[P: point | point]` bullet points at the end of a paragraph, Shorts tables).
 2. **Graphics job:** add `graphics/jobs/lf-0X.json` (copy LF-02's and edit the text).
 3. **B-roll list:** add `broll/LF-0X.json` with `landscape` and `portrait` search terms.
 4. `python make_episode.py LF-0X` → watch the `_DRAFT` files.

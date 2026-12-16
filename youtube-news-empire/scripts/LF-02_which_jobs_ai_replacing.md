@@ -40,13 +40,13 @@ Legend: **[V: …]** = visual · **[T: …]** = on-screen text · **[S: …]** =
 
 **[V: Rapid montage of headlines about AI and jobs. Each one cuts in for half a second. Sound: typing, then a hard stop.]**
 
-You've heard the number. Three hundred million jobs. Lost to AI.
+You've heard the number. Three hundred million jobs. Lost to AI. [P: "300 million jobs lost to AI"]
 
 **[G: 02-pop-exposed.png]**
 
-Except that's not what the report said. Not even close.
+Except that's not what the report said. Not even close. [P: Not what the report said]
 
-So I ignored the predictions, the hype and the panic, and went looking for what's *actually* happening to jobs. And the real answer is stranger than "the robots are coming." AI isn't coming for most jobs. It's coming for one very specific part of them.
+So I ignored the predictions, the hype and the panic, and went looking for what's *actually* happening to jobs. And the real answer is stranger than "the robots are coming." AI isn't coming for most jobs. It's coming for one very specific part of them. [P: Ignore the hype | Look at real data | AI targets one part of jobs]
 
 ---
 
@@ -58,27 +58,27 @@ Let's start with that famous number.
 
 **[G: 01-fact-goldman.png]**
 
-In March 2023, Goldman Sachs economists published a report on generative AI. The line that went viral was that AI could expose the equivalent of three hundred million full-time jobs to automation.
+In March 2023, Goldman Sachs economists published a report on generative AI. The line that went viral was that AI could expose the equivalent of three hundred million full-time jobs to automation. [P: March 2023: Goldman Sachs | 300M jobs EXPOSED]
 
 **[S: Goldman Sachs, "The Potentially Large Effects of AI on Economic Growth", Mar 2023] [VERIFY]**
 
-The key word is *exposed*. Not "lost." Not "replaced." Exposed means some of the tasks in a job could be done by AI. The same report said most exposed jobs would more likely be *complemented* than replaced: AI does part of the work, a human does the rest.
+The key word is *exposed*. Not "lost." Not "replaced." Exposed means some of the tasks in a job could be done by AI. The same report said most exposed jobs would more likely be *complemented* than replaced: AI does part of the work, a human does the rest. [P: Exposed ≠ replaced | Mostly complemented]
 
 **[T: "EXPOSED ≠ REPLACED"]**
 
-How do they even measure "exposure"? Roughly like this: take a job, break it into tasks, and ask whether AI could do each task. A paralegal searching documents? Very exposed. A paralegal calming down a panicking client? Not so much. A job counts as "exposed" if a big chunk of its tasks are on the AI-capable list, even if the job itself survives.
+How do they even measure "exposure"? Roughly like this: take a job, break it into tasks, and ask whether AI could do each task. A paralegal searching documents? Very exposed. A paralegal calming down a panicking client? Not so much. A job counts as "exposed" if a big chunk of its tasks are on the AI-capable list, even if the job itself survives. [P: Break a job into tasks | Can AI do each one? | Exposed ≠ gone]
 
 **[V: Job card splitting into task cards. Some turn cyan ("AI could do this"), others stay white.]**
 
-Then, in January 2024, the International Monetary Fund looked at the whole world.
+Then, in January 2024, the International Monetary Fund looked at the whole world. [P: Jan 2024: IMF]
 
 **[G: 03-fact-imf.png]**
 
-Their estimate: almost forty percent of jobs globally are exposed to AI. In rich economies like the US and the UK, it's around sixty percent. But the IMF also said roughly half of those exposed jobs could actually *benefit* from AI.
+Their estimate: almost forty percent of jobs globally are exposed to AI. In rich economies like the US and the UK, it's around sixty percent. But the IMF also said roughly half of those exposed jobs could actually *benefit* from AI. [P: ~40% of jobs exposed worldwide | ~60% in US & UK | Half could benefit]
 
 **[S: IMF Staff Discussion Note, "Gen-AI: Artificial Intelligence and the Future of Work", Jan 2024] [VERIFY]**
 
-So: big exposure, unclear damage. That's the honest headline. Now let's look at what's actually showing up in the data.
+So: big exposure, unclear damage. That's the honest headline. Now let's look at what's actually showing up in the data. [P: Big exposure | Unclear damage]
 
 ---
 
@@ -86,57 +86,57 @@ So: big exposure, unclear damage. That's the honest headline. Now let's look at 
 
 **[G: 04-step-1.png]**
 
-**Thing one: the big forecast.**
+**Thing one: the big forecast.** [P: 1. The big forecast]
 
-Every couple of years, the World Economic Forum surveys over a thousand big employers about their plans. Their latest major report says that by 2030, around a hundred and seventy million jobs will be created worldwide, and around ninety-two million displaced.
+Every couple of years, the World Economic Forum surveys over a thousand big employers about their plans. Their latest major report says that by 2030, around a hundred and seventy million jobs will be created worldwide, and around ninety-two million displaced. [P: WEF: 1,000+ employers | By 2030: +170M jobs | −92M displaced]
 
 **[G: 05-data-wef.png] [S: World Economic Forum, Future of Jobs Report 2025] [VERIFY]**
 
-That's a *net gain* of about seventy-eight million jobs. Not exactly the apocalypse.
+That's a *net gain* of about seventy-eight million jobs. Not exactly the apocalypse. [P: Net: +78M jobs]
 
 But look at *which* jobs are on the shrinking list.
 
 **[G: 06-fact-declining.png]**
 
-Cashiers. Data-entry clerks. Administrative assistants and executive secretaries. Bookkeeping and payroll clerks. **[VERIFY: copy the current top-10 "fastest-declining" list exactly from the report]**
+Cashiers. Data-entry clerks. Administrative assistants and executive secretaries. Bookkeeping and payroll clerks. **[VERIFY: copy the current top-10 "fastest-declining" list exactly from the report]** [P: Cashiers | Data-entry clerks | Admin assistants | Bookkeeping clerks]
 
-Notice something? These are the jobs where a lot of people *start*. They're the first job out of school, the foot in the door.
+Notice something? These are the jobs where a lot of people *start*. They're the first job out of school, the foot in the door. [P: Entry-level jobs | The foot in the door]
 
 **[G: 07-step-2.png]**
 
-**Thing two: companies are saying it out loud.**
+**Thing two: companies are saying it out loud.** [P: 2. Companies say it out loud]
 
 **[G: 07b-quote-ibm.png]**
 
-In 2023, IBM's chief executive told Bloomberg that hiring for some back-office roles would slow or pause, and that around thirty percent of non-customer-facing roles could be replaced by AI over five years. That's roughly seven thousand eight hundred jobs.
+In 2023, IBM's chief executive told Bloomberg that hiring for some back-office roles would slow or pause, and that around thirty percent of non-customer-facing roles could be replaced by AI over five years. That's roughly seven thousand eight hundred jobs. [P: IBM, 2023 | ~30% of back-office roles | ≈ 7,800 jobs]
 
 **[S: Bloomberg interview with IBM CEO Arvind Krishna, May 2023] [VERIFY]**
 
-In early 2024, the payments company Klarna said its AI assistant was doing the work of seven hundred customer service agents.
+In early 2024, the payments company Klarna said its AI assistant was doing the work of seven hundred customer service agents. [P: Klarna, 2024 | AI = 700 agents]
 
 **[G: 07c-headline-klarna.png, then 08-fact-klarna.png] [S: Klarna press release, Feb 2024] [VERIFY]**
 
 Remember that one. It comes back later.
 
-And in 2025, Duolingo's chief executive sent a memo, which the company posted publicly, saying Duolingo would become "AI-first" and would gradually stop using contractors for work AI can handle.
+And in 2025, Duolingo's chief executive sent a memo, which the company posted publicly, saying Duolingo would become "AI-first" and would gradually stop using contractors for work AI can handle. [P: Duolingo, 2025 | "AI-first" | Fewer contractors]
 
 **[G: 08c-quote-duolingo.png, then 08b-fact-duolingo.png] [S: Duolingo CEO memo, shared on LinkedIn, Apr 2025] [VERIFY]**
 
-Look at who those three examples are about. Back-office staff. Customer service agents. Contractors. Not the executives, not the senior engineers. The people at the *edges* and the *bottom* of the organisation.
+Look at who those three examples are about. Back-office staff. Customer service agents. Contractors. Not the executives, not the senior engineers. The people at the *edges* and the *bottom* of the organisation. [P: Back office | Customer service | Contractors | Not the executives]
 
 **[G: 09-step-3.png]**
 
-**Thing three, and this is the one that made me sit up.**
+**Thing three, and this is the one that made me sit up.** [P: 3. The surprise]
 
-In 2025, researchers at Stanford used payroll data covering millions of American workers. They found that young workers, aged twenty-two to twenty-five, in the jobs most exposed to AI, like software developers and customer service, saw employment fall by about thirteen percent relative to less-exposed jobs since late 2022.
+In 2025, researchers at Stanford used payroll data covering millions of American workers. They found that young workers, aged twenty-two to twenty-five, in the jobs most exposed to AI, like software developers and customer service, saw employment fall by about thirteen percent relative to less-exposed jobs since late 2022. [P: Stanford, 2025: payroll data | Ages 22–25, AI-exposed jobs | Employment −13% (relative)]
 
 **[G: 10-fact-stanford.png] [S: Brynjolfsson, Chandar & Chen, "Canaries in the Coal Mine?", Stanford Digital Economy Lab, Aug 2025] [VERIFY]**
 
-But here's the twist. *Older* workers in the very same jobs? They were fine. Stable, or even growing.
+But here's the twist. *Older* workers in the very same jobs? They were fine. Stable, or even growing. [P: Older workers: stable]
 
 **[G: 11-pop-ladder.png]**
 
-So AI isn't hitting the whole job. It seems to be hitting the *bottom rung* of it. And that's the number nobody's putting in headlines.
+So AI isn't hitting the whole job. It seems to be hitting the *bottom rung* of it. And that's the number nobody's putting in headlines. [P: AI hits the bottom rung]
 
 **[🟥 MID-ROLL 1]**
 
@@ -146,23 +146,23 @@ So AI isn't hitting the whole job. It seems to be hitting the *bottom rung* of i
 
 **[G: 12-whatif.png]**
 
-Okay. Theory time. And this is my speculation, not a finding.
+Okay. Theory time. And this is my speculation, not a finding. [P: SPECULATION, not a finding]
 
-What if AI isn't going to fire you? What if it does something quieter? The job you would have *started in* just… never gets posted.
+What if AI isn't going to fire you? What if it does something quieter? The job you would have *started in* just… never gets posted. [P: Not fired | The job never gets posted]
 
 **[V: Job board scrolling. Junior listings fading out one by one.]**
 
-Think about how people learn a career. A junior analyst builds the spreadsheets. A junior lawyer reads the documents. A junior developer fixes the small bugs. That boring work is how you *become* senior. And it's exactly the work AI is getting good at.
+Think about how people learn a career. A junior analyst builds the spreadsheets. A junior lawyer reads the documents. A junior developer fixes the small bugs. That boring work is how you *become* senior. And it's exactly the work AI is getting good at. [P: Junior work = training | AI is good at junior work]
 
-And here's the catch nobody talks about. Every AI system still needs a human to check its work. Someone who can look at the output and say, "that number's wrong" or "that contract clause will get us sued." Where does that person learn to spot mistakes? By doing the boring work for years. Remove the boring work and you might also remove the way people learn to supervise the AI.
+And here's the catch nobody talks about. Every AI system still needs a human to check its work. Someone who can look at the output and say, "that number's wrong" or "that contract clause will get us sued." Where does that person learn to spot mistakes? By doing the boring work for years. Remove the boring work and you might also remove the way people learn to supervise the AI. [P: AI needs human checkers | Checkers learn by doing | Lose the training ground]
 
 **[G: 13-scenarios.png]**
 
 So let's play it out. Two scenarios.
 
-**Scenario A:** Entry-level jobs change shape. Juniors use AI to do the boring parts faster, learn quicker and get promoted sooner. Firms save money *and* still train people. Everyone wins.
+**Scenario A:** Entry-level jobs change shape. Juniors use AI to do the boring parts faster, learn quicker and get promoted sooner. Firms save money *and* still train people. Everyone wins. [P: A: Juniors + AI | Learn faster | Everyone wins]
 
-**Scenario B:** Firms quietly stop hiring juniors, because AI plus a few experienced people is cheaper. It works for five or ten years. Then the seniors retire and there's *nobody* trained to replace them, because nobody got to start.
+**Scenario B:** Firms quietly stop hiring juniors, because AI plus a few experienced people is cheaper. It works for five or ten years. Then the seniors retire and there's *nobody* trained to replace them, because nobody got to start. [P: B: Stop hiring juniors | Cheaper for 5–10 years | Then no one to replace seniors]
 
 **[V: Ladder graphic. The bottom rungs disappear one by one.]**
 
@@ -170,11 +170,11 @@ Which way is it going? Remember Klarna?
 
 **[G: 14-fact-klarna-reverse.png]**
 
-In 2025, Klarna's CEO said the company would start hiring human customer service staff again, after admitting that focusing on cost had hurt quality.
+In 2025, Klarna's CEO said the company would start hiring human customer service staff again, after admitting that focusing on cost had hurt quality. [P: Klarna, 2025 | Hiring humans again | Cost focus hurt quality]
 
 **[S: Bloomberg, May 2025, interview with Klarna CEO Sebastian Siemiatkowski] [VERIFY]**
 
-That doesn't prove scenario A. But it does tell me companies that replace juniors too fast might find out they needed them after all.
+That doesn't prove scenario A. But it does tell me companies that replace juniors too fast might find out they needed them after all. [P: Cut juniors too fast? | You may need them back]
 
 ---
 
@@ -186,15 +186,15 @@ So, should you be worried? Here's my score.
 
 **[🟥 MID-ROLL 2]**
 
-But first, the best argument *against* worrying. And it's a strong one.
+But first, the best argument *against* worrying. And it's a strong one. [P: The best counter-argument]
 
 **[G: 15-steelman.png]**
 
-In late 2025, researchers at the Yale Budget Lab looked at the whole US labour market since ChatGPT launched. Their conclusion: no clear, broad disruption so far. The mix of jobs is changing at about the same speed it did when computers and the internet arrived.
+In late 2025, researchers at the Yale Budget Lab looked at the whole US labour market since ChatGPT launched. Their conclusion: no clear, broad disruption so far. The mix of jobs is changing at about the same speed it did when computers and the internet arrived. [P: Yale Budget Lab, late 2025 | No broad disruption yet]
 
 **[S: Yale Budget Lab, "Evaluating the Impact of AI on the Labor Market", Oct 2025] [VERIFY]**
 
-And history is on their side. When ATMs spread across America, everyone predicted the end of bank tellers. Instead, teller jobs held up for decades, because cheaper branches meant banks opened *more* of them.
+And history is on their side. When ATMs spread across America, everyone predicted the end of bank tellers. Instead, teller jobs held up for decades, because cheaper branches meant banks opened *more* of them. [P: ATMs spread | Teller jobs held up]
 
 **[G: 16-fact-atm.png] [S: James Bessen, Boston University, research on ATMs and bank tellers] [VERIFY]**
 
@@ -202,29 +202,29 @@ That's fair. Seriously.
 
 **[G: 17-take.png]**
 
-But here's where I land. "The overall numbers look fine" and "young people are getting hit" can both be true at the same time. Averages hide the bottom rung. And the bottom rung is where the *next* generation of experienced workers comes from.
+But here's where I land. "The overall numbers look fine" and "young people are getting hit" can both be true at the same time. Averages hide the bottom rung. And the bottom rung is where the *next* generation of experienced workers comes from. [P: Averages hide the bottom rung | Both can be true]
 
 **[V: "SHOULD YOU BE WORRIED?" meter, animating from 0 to the score.]**
 
-So my score: if you're mid-career with experience AI can't easily copy, maybe a **four out of ten**. Learn the tools and you'll probably be fine.
+So my score: if you're mid-career with experience AI can't easily copy, maybe a **four out of ten**. Learn the tools and you'll probably be fine. [P: Mid-career: 4/10]
 
-If you're a student, or in your first couple of years, in admin, customer service, junior coding, or junior finance? I'd say **seven out of ten**. Not because your job disappears tomorrow, but because the door into it is getting narrower.
+If you're a student, or in your first couple of years, in admin, customer service, junior coding, or junior finance? I'd say **seven out of ten**. Not because your job disappears tomorrow, but because the door into it is getting narrower. [P: Early career: 7/10 | The door is narrowing]
 
 **[G: 19-worry-score.png]**
 
-So if you're early in your career, here's what I'd do. And again, this is opinion, not career advice.
+So if you're early in your career, here's what I'd do. And again, this is opinion, not career advice. [P: Opinion, not career advice]
 
 **[V: Three numbered cards.]**
 
-One: **use the tools before your employer forces you to.** The junior who can do a week of work in a day with AI is the one who gets kept.
+One: **use the tools before your employer forces you to.** The junior who can do a week of work in a day with AI is the one who gets kept. [P: 1. Use AI tools now]
 
-Two: **move toward the human parts of your job.** Clients, negotiation, judgement calls, anything where someone has to trust you. That's the part of the task list AI is worst at.
+Two: **move toward the human parts of your job.** Clients, negotiation, judgement calls, anything where someone has to trust you. That's the part of the task list AI is worst at. [P: 2. Lean into human skills]
 
-Three: **build proof, not just a CV.** If fewer entry-level jobs are posted, the people who get hired will be the ones who can show real work they've already done.
+Three: **build proof, not just a CV.** If fewer entry-level jobs are posted, the people who get hired will be the ones who can show real work they've already done. [P: 3. Build proof, not a CV]
 
 **[T: "1. USE THE TOOLS · 2. GO HUMAN · 3. BUILD PROOF"]**
 
-Unpopular opinion: the biggest AI job risk isn't unemployment. It's a generation that never gets the chance to become experienced.
+Unpopular opinion: the biggest AI job risk isn't unemployment. It's a generation that never gets the chance to become experienced. [P: Real risk: no path to experience]
 
 ---
 
@@ -234,13 +234,13 @@ Unpopular opinion: the biggest AI job risk isn't unemployment. It's a generation
 
 So here's the question, and I genuinely want real answers.
 
-Comment **A** if you think your job is safe: AI is a tool, and your work is too human or too complicated to replace.
+Comment **A** if you think your job is safe: AI is a tool, and your work is too human or too complicated to replace. [P: A: My job is safe]
 
-Comment **B** if you're already seeing it: hiring has slowed, juniors aren't being replaced, or AI is doing work people used to do where you work.
+Comment **B** if you're already seeing it: hiring has slowed, juniors aren't being replaced, or AI is doing work people used to do where you work. [P: B: I'm already seeing it]
 
-And tell me your job. I'll pin the most interesting answer from each side.
+And tell me your job. I'll pin the most interesting answer from each side. [P: Tell me your job]
 
-If you want to know who's actually *paying* for the AI boom, spoiler, it might be your electricity bill, that's the next episode, right here.
+If you want to know who's actually *paying* for the AI boom, spoiler, it might be your electricity bill, that's the next episode, right here. [P: Next: who pays for the AI boom?]
 
 **[V: End screen → LF-04.]**
 

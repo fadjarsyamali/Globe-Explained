@@ -43,6 +43,7 @@ def accent(text, limit=2):
 class Shot:
     def __init__(self, start, end, bg, overlays=None):
         self.start, self.end, self.bg, self.overlays = start, end, bg, overlays or []
+        self.prev = None  # previous photo, dissolved out over the first moments of this shot
 
     @property
     def dur(self):
@@ -77,6 +78,10 @@ class Assets:
 
     def subtitle(self, text):
         return self._add("subtitle", {"text": text}, "sub")
+
+    def point(self, text, i, n):
+        t = re.sub(r"([$€£]?\d[\d,.]*\s*(?:%|billion|million|[MBK]\b)?\+?)", r"*\1*", text)
+        return self._add("point", {"text": t, "i": i, "n": n}, "pt")
 
     def bg(self, glow):
         return self._add("bg", {"glow": glow}, "bg")
@@ -137,11 +142,45 @@ def subtitle_chunks(sents, max_chars=84):
     return ev
 
 
+WORD = re.compile(r"[a-z0-9]{3,}")
+STOP = {"the", "and", "that", "this", "for", "you", "your", "are", "was", "with", "not", "but", "its", "it's"}
+
+
+def align_points(points, sent_ids, sents):
+    """Time each point to when its key word is spoken: best-matching sentence (in order), then the
+    position of the first matching word inside it. Falls back to even spacing."""
+    out, last, last_t, m = [], 0, -1.0, len(sent_ids)
+    for j, pt in enumerate(points):
+        words = set(WORD.findall(pt.lower())) - STOP
+        best, score = None, 0
+        for k in range(last, m):
+            sc = len(words & set(WORD.findall(sents[sent_ids[k]]["display"].lower())))
+            if sc > score:
+                best, score = k, sc
+        if best is None:
+            k = min(m - 1, max(last, (j * m) // max(1, len(points))))
+            t = sents[sent_ids[k]]["start"]
+            if k == last and t <= last_t:  # same sentence as the previous point: a bit later
+                se = sents[sent_ids[k]]
+                t = last_t + (se["end"] - last_t) * 0.5
+        else:
+            k = best
+            se = sents[sent_ids[k]]
+            txt = se["display"].lower()
+            pos = min((m_.start() for w in words for m_ in [re.search(r"\b" + re.escape(w), txt)] if m_), default=0)
+            t = se["start"] + (se["end"] - se["start"]) * pos / max(1, len(txt)) - 0.15
+        out.append(max(t, sents[sent_ids[k]]["start"]))
+        last, last_t = k, out[-1]
+    return out
+
+
 def plan_long(man, gdir, tmap, assets, photos, kicker, end_screen):
-    """Full-screen stock photos with a slow zoom, cards on top, small subtitles at the bottom."""
+    """Full-screen stock photos (slow zoom, dissolves), cards on top, and an animated point list
+    that builds up bullet by bullet as the narrator says each point."""
     shots, paras, sents, total = [], man["paragraphs"], man["sentences"], man["duration"]
     frame = assets.photo_frame(kicker)
     state = {"p": 0, "g": 0}
+    point_events = []  # (png, start, end)
 
     def photo():
         if photos:
@@ -159,37 +198,52 @@ def plan_long(man, gdir, tmap, assets, photos, kicker, end_screen):
             if rem < 1.0:
                 break
             full = tmap.get(g) not in TRANSPARENT
-            d = min(rem, 4.5 if full else 6.0)
-            if rem - d < 1.5:
+            d = min(rem, 3.5 if full else 4.5)
+            if rem - d < 1.2:
                 d = rem
             shots.append(Shot(t, t + d, ("image", gdir / g)) if full
                          else Shot(t, t + d, photo(), [(frame, 0.0, d), (gdir / g, 0.0, d)]))
             t += d
         for pop in p["cues"]["t"]:
-            if b - t >= 3.5:
-                shots.append(Shot(t, t + 2.8, photo(), [(frame, 0.0, 2.8), (assets.textpop(pop), 0.0, 2.8)]))
-                t += 2.8
-        # the rest of the paragraph: one photo per 5-9 s, cut on sentence ends
+            if b - t >= 3.0:
+                shots.append(Shot(t, t + 2.2, photo(), [(frame, 0.0, 2.2), (assets.textpop(pop), 0.0, 2.2)]))
+                t += 2.2
+        # points: appear one by one when spoken (never under a card), all leave together at paragraph end
+        pts = p["cues"].get("p", [])[:5]
+        if pts:
+            starts, prev = align_points(pts, p["sentences"], sents), -1.0
+            for j, (pt, st) in enumerate(zip(pts, starts)):
+                st = max(st, t + 0.15, prev + 0.55)
+                if b - st < 0.8:
+                    break
+                point_events.append((assets.point(pt, j, len(pts)), st, b))
+                prev = st
+        # the rest of the paragraph: a new photo every ~3.5-5 s, cut on sentence ends
         ends = [sents[k]["end"] for k in p["sentences"]]
         cur = t
         for e in ends:
-            if e - cur >= 5.0 and b - e >= 3.0:
+            if e - cur >= 3.5 and b - e >= 2.0:
                 shots.append(Shot(cur, e, photo(), [(frame, 0.0, e - cur)])); cur = e
-        while b - cur > 10.0:
-            shots.append(Shot(cur, cur + 7.0, photo(), [(frame, 0.0, 7.0)])); cur += 7.0
+        while b - cur > 6.5:
+            shots.append(Shot(cur, cur + 4.5, photo(), [(frame, 0.0, 4.5)])); cur += 4.5
         if b - cur > 0.05:
-            if b - cur < 2.0 and shots and shots[-1].end == cur and shots[-1].bg[0] == "photo":
+            if b - cur < 1.5 and shots and shots[-1].end == cur and shots[-1].bg[0] == "photo":
                 shots[-1].end = b
                 shots[-1].overlays[0] = (frame, 0.0, shots[-1].dur)
             else:
                 shots.append(Shot(cur, b, photo(), [(frame, 0.0, b - cur)]))
-    # subtitles: split each event across the shots it overlaps
-    for text, s0, s1 in subtitle_chunks(sents):
-        png = assets.subtitle(text)
+    # points into the shots they overlap; animate only where they actually start/end
+    for png, s0, s1 in point_events:
         for sh in shots:
+            if sh.bg[0] != "photo":
+                continue
             a, b = max(s0, sh.start), min(s1, sh.end)
             if b - a > 0.04:
-                sh.overlays.append((png, a - sh.start, b - sh.start))
+                sh.overlays.append((png, a - sh.start, b - sh.start,
+                                    {"in": s0 >= sh.start - 1e-6, "out": s1 <= sh.end + 1e-6}))
+    for k in range(1, len(shots)):
+        if shots[k].bg[0] == "photo" and shots[k - 1].bg[0] == "photo":
+            shots[k].prev = shots[k - 1].bg[1]
     if end_screen.exists():
         shots.append(Shot(total, total + 15.0, ("image", end_screen)))
     return shots
@@ -251,6 +305,7 @@ def _encode(ff, shot, W, H, out, idx):
     frames = max(1, round(shot.end * FPS) - round(shot.start * FPS))
     args = [ff, "-y", "-loglevel", "error"]
     kind, src = shot.bg
+    base = "v0"
     if kind == "video":
         args += ["-ss", "1", "-stream_loop", "-1", "-t", f"{d + 1:.3f}", "-i", str(src)]
         chain = f"[0:v]fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1[v0]"
@@ -260,23 +315,41 @@ def _encode(ff, shot, W, H, out, idx):
         z = f"1+{Z}*on/{frames}" if idx % 2 == 0 else f"{1 + Z}-{Z}*on/{frames}"
         chain = (f"[0:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
                  f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={W}x{H}:fps={FPS},setsar=1[v0]")
+        if shot.prev is not None and d > 1.0:  # dissolve: previous photo (at its last zoom) fades out
+            pz = (1 + Z) if (idx - 1) % 2 == 0 else 1.0
+            args += ["-loop", "1", "-framerate", str(FPS), "-t", "0.6", "-i", str(shot.prev)]
+            chain += (f";[1:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+                      f"crop=iw/{pz}:ih/{pz},scale={W}:{H},setsar=1,format=rgba,fade=out:st=0:d=0.5:alpha=1[pv];"
+                      f"[v0][pv]overlay=0:0:eof_action=pass[v0d]")
+            base = "v0d"
     else:
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(src)]
         dx = f"(t/{d:.3f})" if idx % 2 else f"(1-t/{d:.3f})"
         chain = (f"[0:v]scale={int(W * 1.06) // 2 * 2}:{int(H * 1.06) // 2 * 2},"
                  f"crop={W}:{H}:x='(iw-ow)*{dx}':y='(ih-oh)/2',setsar=1[v0]")
-    cur = "v0"
-    for k, (png, a, b) in enumerate(shot.overlays, 1):
+    cur = base
+    first = 2 if cur == "v0d" else 1  # input index of the first overlay
+    for k, ov in enumerate(shot.overlays):
+        png, a, b = ov[:3]
+        opt = ov[3] if len(ov) > 3 else None
+        n = first + k
         args += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d + 1:.3f}", "-i", str(png)]
-        if b - a < 1.5 or Path(png).name.split("_")[0] in ("frame", "sub", "cap"):
-            # frame, subtitles, caption chunks: hard cut, fully opaque
+        x = "0"
+        if opt is not None:  # point bullet: dissolve + short slide in, dissolve out at paragraph end
             fx = "format=rgba"
+            if opt["in"]:
+                fx += f",fade=in:st={a:.3f}:d=0.35:alpha=1"
+                x = f"'-46*pow(1-min(1,max(0,(t-{a:.3f})/0.35)),2)'"
+            if opt["out"]:
+                fx += f",fade=out:st={max(a, b - 0.3):.3f}:d=0.3:alpha=1"
+        elif b - a < 1.5 or Path(png).name.split("_")[0] in ("frame", "sub", "cap"):
+            fx = "format=rgba"  # frame and caption chunks: hard cut, fully opaque
         else:
             fo = max(a, b - 0.18)
             fx = f"format=rgba,fade=in:st={a:.3f}:d=0.2:alpha=1,fade=out:st={fo:.3f}:d=0.18:alpha=1"
-        chain += (f";[{k}:v]{fx}[o{k}]"
-                  f";[{cur}][o{k}]overlay=0:0:enable='between(t,{a:.3f},{b:.3f})'[v{k}]")
-        cur = f"v{k}"
+        chain += (f";[{n}:v]{fx}[o{n}]"
+                  f";[{cur}][o{n}]overlay=x={x}:y=0:enable='between(t,{a:.3f},{b:.3f})'[v{n}]")
+        cur = f"v{n}"
     chain += f";[{cur}]format=yuv420p[out]"
     args += ["-filter_complex", chain, "-map", "[out]", "-frames:v", str(frames), "-r", str(FPS),
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-an"]
