@@ -154,8 +154,11 @@ def cmd_check(a):
         line(True, "time zones")
     except SystemExit as e:
         line(False, "time zones", str(e))
-    line(youtube.ready(), "client_secret.json (YouTube upload)",
-         "optional: without it, upload by hand using SCHEDULE.md. See 09_autopilot.md → Connect YouTube")
+    if youtube.ready():
+        line(True, "client_secret.json (YouTube upload)")
+    else:
+        print("  – client_secret.json not set up (optional): autopilot will schedule but not upload.\n"
+              "      → upload from episodes/ using SCHEDULE.md, or see 09_autopilot.md → Connect YouTube")
     from pipeline import broll
     src = broll.photo_source("LF-00")
     line(src is not None, f"stock photos: {src or 'none'}", "add pixabay_key.txt (see 08_auto_episode.md)")
