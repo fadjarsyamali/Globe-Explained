@@ -6,3 +6,10 @@ voice/cache/
 __pycache__/
 photos/
 pixabay_key.txt
+anthropic_key.txt
+client_secret.json
+token.json
+schedule.json
+SCHEDULE.md
+trends/
+scripts/.auto/

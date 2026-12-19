@@ -94,3 +94,5 @@ Everything the tool makes is also a normal file. Open the MP4 in CapCut to swap 
 | `B-roll search failed … 401` | The key in `pexels_key.txt` is wrong or has extra spaces |
 | Mispronounced word | Add it to `voice\pronunciation.json`, run again |
 | Run is slow | Normal on the first run. Re-runs reuse cached voice and B-roll |
+
+> 🤖 Want the whole thing hands-free (trend search, script writing, scheduling, upload)? See **09_autopilot.md**.

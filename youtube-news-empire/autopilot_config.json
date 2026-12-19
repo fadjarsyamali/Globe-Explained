@@ -1,0 +1,28 @@
+{
+  "channel": "Red Ticker",
+  "niche": "Billionaires, big tech, AI and money: who gains, who pays, and how the rules really work. Opinionated but fair commentary for viewers in the US, UK, Canada and Australia.",
+  "default_series": "THE BILLIONAIRE PLAYBOOK",
+  "series_options": ["THE BILLIONAIRE PLAYBOOK", "SHOULD YOU BE WORRIED?", "WHO PAYS?"],
+  "trend_queries": [
+    "billionaire", "billionaires tax", "CEO pay layoffs", "AI layoffs", "AI jobs",
+    "OpenAI", "Nvidia", "Elon Musk", "Jeff Bezos", "Mark Zuckerberg",
+    "big tech antitrust", "wealth tax", "data center electricity bills", "private equity"
+  ],
+  "trend_hours": 72,
+  "voice": "am_michael",
+  "audience_timezone": "America/New_York",
+  "long_slots": [
+    {"weekday": "Tue", "time": "11:30"},
+    {"weekday": "Fri", "time": "11:30"}
+  ],
+  "short_slots": [
+    {"weekday": "Mon", "time": "17:00"},
+    {"weekday": "Wed", "time": "17:00"},
+    {"weekday": "Thu", "time": "17:00"},
+    {"weekday": "Sat", "time": "12:00"},
+    {"weekday": "Sun", "time": "12:00"}
+  ],
+  "min_lead_hours": 24,
+  "youtube_category_id": "25",
+  "made_for_kids": false
+}
