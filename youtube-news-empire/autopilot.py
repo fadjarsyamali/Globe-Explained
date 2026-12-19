@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Red Ticker autopilot: trends -> script -> voice + video + Shorts -> schedule -> YouTube.
+"""Red Ticker autopilot (AI: Gemini or Claude): trends -> script -> voice + video + Shorts -> schedule -> YouTube.
 
   python autopilot.py check                 # is everything set up?
   python autopilot.py trends                # find today's 5 best topics  -> trends/<date>.md
@@ -134,18 +134,16 @@ def cmd_check(a):
         ok &= good
         print(("  ✓ " if good else "  ✗ ") + text + ("" if good else f"\n      → {fix}"))
     print("Autopilot check")
+    which, c = llm.provider()
+    label = "Gemini" if which == "gemini" else "Claude"
     try:
-        import anthropic  # noqa: F401
-        line(True, "anthropic package")
-    except ImportError:
-        line(False, "anthropic package", "pip install -r requirements.txt")
-    try:
-        r = llm.ask("Reply with OK.", "Say OK.", effort="low", max_tokens=200, log=lambda *_: None)
-        line("OK" in r.upper(), "Claude API works")
-    except SystemExit as e:
-        line(False, "Claude API", str(e))
+        if which == "gemini":
+            from pipeline import gemini
+            label = f"Gemini ({gemini.pick_model(c.get('gemini_model', 'auto'))})"
+        r = llm.ask("Reply with OK.", "Say OK.", effort="low", max_tokens=1000, log=lambda *_: None)
+        line("OK" in r.upper(), f"AI works: {label}", "unexpected answer: " + r[:80])
     except Exception as e:
-        line(False, f"Claude API ({e.__class__.__name__}: {e})", "see 09_autopilot.md → Claude key")
+        line(False, f"AI: {label} ({e})", "put your Google AI Studio key in gemini_key.txt (see 09_autopilot.md)")
     try:
         heads = trends.fetch_headlines(["billionaire"], 72, log=lambda *_: None)
         line(bool(heads), f"Google News reachable ({len(heads)} headlines)", "check your internet connection")

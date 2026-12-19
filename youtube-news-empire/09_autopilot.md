@@ -9,9 +9,9 @@ python autopilot.py run
 
 | Step | What happens | Where it ends up |
 |---|---|---|
-| 1. Trends | Searches Google News (last 72 h) for the topics in `autopilot_config.json`; Claude picks the 5 best video ideas and flags legal/factual risks | `trends/<date>.md` |
-| 2. Research | Claude searches the web for primary sources and current numbers | `scripts/.auto/LF-0X_research.md` |
-| 3. Script | Claude writes the long-form script (1,600–1,800 words, so it runs past 8:00 for mid-rolls), 2 Shorts, cards, key points, thumbnails, description, tags, fact-check sheet | `scripts/LF-0X_<slug>.md`, `graphics/jobs/lf-0x.json`, `broll/LF-0X.json` |
+| 1. Trends | Searches Google News (last 72 h) for the topics in `autopilot_config.json`; the AI picks the 5 best video ideas and flags legal/factual risks | `trends/<date>.md` |
+| 2. Research | The AI searches the web for primary sources and current numbers | `scripts/.auto/LF-0X_research.md` |
+| 3. Script | The AI writes the long-form script (1,600–1,800 words, so it runs past 8:00 for mid-rolls), 2 Shorts, cards, key points, thumbnails, description, tags, fact-check sheet | `scripts/LF-0X_<slug>.md`, `graphics/jobs/lf-0x.json`, `broll/LF-0X.json` |
 | 4. Render | The same engine as `make_episode.py --final`: voice, stock photos, long video, Shorts, thumbnails, captions | `episodes/LF-0X/` |
 | 5. Schedule | Next free slots in the audience's time zone (at least 24 h ahead) | `SCHEDULE.md` |
 | 6. Upload | Uploads as *private + scheduled*; sets thumbnail and captions; Shorts link to the long video | YouTube Studio → Content |
@@ -23,11 +23,23 @@ git pull
 pip install -r requirements.txt
 ```
 
-### Claude (writes and researches)
+### AI that writes and researches: Gemini (free) or Claude
+
+**Gemini (Google):** go to **aistudio.google.com** → *Get API key* → *Create API key*. Paste the key into a new
+file `gemini_key.txt` in this folder (one line; it's git-ignored; never share it). The free tier is enough for
+a few episodes a week. The program picks the newest Gemini Flash model your key can use; to force one, set
+`"gemini_model"` in `autopilot_config.json` (e.g. `"pro"` or an exact name).
+
+> A Google key only covers writing. YouTube upload still needs `client_secret.json` (below): YouTube does not
+> accept API keys for uploads.
+
+**Claude (alternative):**
 1. Easiest: `ant auth login` (opens a browser; sign in to your Claude Console account).
    Or create an API key at console.anthropic.com → API Keys and paste it into a new file
    `anthropic_key.txt` in this folder (it's git-ignored; never share it).
 2. Cost: roughly **US$0.50–1.50 per episode** (trend ranking + web research + script).
+
+If both are set up, Gemini is used. To force one, set `"llm"` to `"gemini"` or `"claude"` in `autopilot_config.json`.
 
 ### Connect YouTube (optional, for automatic upload)
 1. Go to console.cloud.google.com → create a project.

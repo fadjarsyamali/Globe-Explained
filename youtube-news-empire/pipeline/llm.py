@@ -1,17 +1,26 @@
 """Claude API helper for the autopilot (trend ranking, research, script writing).
 
-Credentials, first match wins:
+Backends: Google Gemini (gemini_key.txt) or Claude. Claude credentials, first match wins:
   1. youtube-news-empire/anthropic_key.txt (one line, git-ignored)
   2. ANTHROPIC_API_KEY environment variable, or an `ant auth login` profile
 """
 import json
 from pathlib import Path
 
-import anthropic
+try:
+    import anthropic
+except ImportError:  # only needed for the Claude backend
+    anthropic = None
+
+from . import gemini
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "claude-opus-5-5"
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+
+class LLMError(RuntimeError):
+    pass
 
 
 def client():
@@ -23,11 +32,32 @@ def client():
     return anthropic.Anthropic()
 
 
-class LLMError(RuntimeError):
-    pass
+def provider():
+    """'gemini' if a Gemini key is set up, else 'claude'. Override with "llm" in autopilot_config.json."""
+    try:
+        cfg = json.loads((ROOT / "autopilot_config.json").read_text(encoding="utf-8"))
+    except Exception:
+        cfg = {}
+    choice = cfg.get("llm", "auto")
+    if choice == "auto":
+        choice = "gemini" if gemini.key() else "claude"
+    return choice, cfg
 
 
-def ask(system, prompt, schema=None, web_search=False, effort="high", max_tokens=64000, model=MODEL, log=print):
+def ask(system, prompt, schema=None, web_search=False, effort="high", max_tokens=64000, model=None, log=print):
+    which, cfg = provider()
+    if which == "gemini":
+        try:
+            return gemini.ask(system, prompt, schema, web_search, effort, max_tokens,
+                              model or cfg.get("gemini_model", "auto"), log)
+        except gemini.GeminiError as e:
+            raise LLMError(str(e))
+    if anthropic is None:
+        raise LLMError("No AI key set up. Put a Gemini key in gemini_key.txt (or install anthropic for Claude).")
+    return ask_claude(system, prompt, schema, web_search, effort, max_tokens, model or MODEL, log)
+
+
+def ask_claude(system, prompt, schema=None, web_search=False, effort="high", max_tokens=64000, model=MODEL, log=print):
     """One task for Claude. Returns text, or a parsed dict when `schema` is given.
 
     Streams (long outputs), uses adaptive thinking (always on for this model) with an explicit
